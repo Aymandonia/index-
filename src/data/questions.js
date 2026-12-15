@@ -18759,6 +18759,1927 @@ export const ALL_SUBJECTS = {
       "difficulty": "متوسط",
       "stage": 4,
       "is_corrected": false
+    },
+    {
+      "id": 132,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Choose the correct sentence:",
+      "options": [
+        "Yesterday I visited the city.",
+        "I yesterday visited the city.",
+        "I visited yesterday the city.",
+        "I visited the city yesterday."
+      ],
+      "answer": "I visited the city yesterday.",
+      "hint": "في ترتيب الجملة الإنجليزية القياسي يأتي ظرف الزمان (yesterday) غالباً في نهاية الجملة بعد الفعل والمفعول به (SVO + Time).",
+      "category": "Grammar & Structure",
+      "difficulty": "سهل",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 133,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Speaker A: Our soccer team has lost 10-0 to the rivals.\nSpeaker B: ......",
+      "options": [
+        "What a shame",
+        "What a great news",
+        "Heroes"
+      ],
+      "answer": "What a shame",
+      "hint": "خسارة الفريق بنتيجة ثقيلة (10-0) تستدعي عبارة تعاطف وأسف، ولا تناسبها عبارات التهنئة أو المديح.",
+      "category": "Language Functions & Situations",
+      "difficulty": "سهل",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 134,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "We had __ the room before the guests arrived.",
+      "options": [
+        "dusting",
+        "been dusting",
+        "dusted"
+      ],
+      "answer": "dusted",
+      "hint": "صيغة الماضي التام (Past Perfect) تتكون من (had + التصريف الثالث للفعل) للدلالة على حدث اكتمل تماماً قبل وصول الضيوف.",
+      "category": "Grammar & Structure",
+      "difficulty": "سهل",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 135,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Excuse me, can I add something?",
+      "options": [
+        "Polite interrupt",
+        "Order",
+        "Blame",
+        "Suggest"
+      ],
+      "answer": "Polite interrupt",
+      "hint": "البدء بعبارة الاعتذار 'Excuse me' قبل طلب الإذن بإضافة فكرة يعبر عن مقاطعة مهذبة في الحديث.",
+      "category": "Language Functions & Situations",
+      "difficulty": "سهل",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 136,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Taylor: We only have two cups of sugar? We need to buy some.\nCarol: The nearest shop is two miles away, you will enjoy the exercise.\nWhat does Carla mean?",
+      "options": [
+        "Carla encourages Taylor to do exercise",
+        "Carla is telling Taylor to go to the shop"
+      ],
+      "answer": "Carla is telling Taylor to go to the shop",
+      "hint": "إشارة كارول إلى أن المشي إلى أقرب متجر سيكون تمريناً ممتعاً هي تلميح غير مباشر لتكليف تايلور بالذهاب لشراء السكر.",
+      "category": "Conversations & Inferences",
+      "difficulty": "متوسط",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 137,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "You might as well.............",
+      "options": [
+        "Suggest",
+        "Advice"
+      ],
+      "answer": "Suggest",
+      "hint": "التعبير الاصطلاحي 'You might as well...' يُستخدم في المواقف اليومية لتقديم اقتراح لطيف أو خيار مناسب.",
+      "category": "Language Functions & Situations",
+      "difficulty": "متوسط",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 138,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "It was my brother ----------- won the award.",
+      "options": [
+        "Whose",
+        "Who"
+      ],
+      "answer": "Who",
+      "hint": "نعود على اسم عاقل (my brother) بصفته فاعل الفعل (won)، لذا نختار ضمير الوصل الخاص بالفاعل العاقل لا ضمير الملكية.",
+      "category": "Grammar & Structure",
+      "difficulty": "سهل",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 139,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Speaker A: Why don't we meet after class?",
+      "options": [
+        "Order",
+        "Suggest"
+      ],
+      "answer": "Suggest",
+      "hint": "الصيغة 'Why don't we + فعل مجرد؟' من أشهر تراكيب الدعوة أو الاقتراح غير الرسمي للقيام بعمل مشترك.",
+      "category": "Language Functions & Situations",
+      "difficulty": "سهل",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 140,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Ali: How was your presentation?\nZain: The projector worked perfectly.\nWhat does Zain mean?",
+      "options": [
+        "The presentation was excellent - good",
+        "The projector is good to buy"
+      ],
+      "answer": "The presentation was excellent - good",
+      "hint": "إجابة زين بأن جهاز العرض سار على ما يرام دون مشاكل توحي بنجاح العرض التقديمي وجودته، وليس الترويج لشراء الجهاز.",
+      "category": "Conversations & Inferences",
+      "difficulty": "متوسط",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 141,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Speaker A: Why don't we go to the theatre?\nSpeaker B: (sorry) I have some work to do",
+      "options": [
+        "To apologize",
+        "To suggest"
+      ],
+      "answer": "To apologize",
+      "hint": "كلمة '(sorry)' متبوعة بالعذر (لدي عمل لأنجزه) تدل على الاعتذار اللبق عن قبول الدعوة.",
+      "category": "Language Functions & Situations",
+      "difficulty": "سهل",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 142,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Tom: How is the weather?\nZina: It may pick up by the weekend.",
+      "options": [
+        "Zina thinks that the weather may improve by the weekend",
+        "Zina thinks that the weather will get worse"
+      ],
+      "answer": "Zina thinks that the weather may improve by the weekend",
+      "hint": "الفعل المركب 'pick up' عند الحديث عن الطقس أو الأحوال يعني التحسن والاعتدال التدريجي لا التدهور.",
+      "category": "Conversations & Inferences",
+      "difficulty": "متوسط",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 143,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Adam: -------- does she live here in the same neighborhood with us?",
+      "options": [
+        "How is she",
+        "Where is her residence"
+      ],
+      "answer": "Where is her residence",
+      "hint": "السؤال يتمحور حول سكنها وموقع وجودها في الحي نفسه (live / neighborhood)، فالمعنى المقصود يتعلق بمحل إقامتها.",
+      "category": "Conversations & Inferences",
+      "difficulty": "متوسط",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 144,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "The books are -------- the table",
+      "options": [
+        "In",
+        "On"
+      ],
+      "answer": "On",
+      "hint": "تُستعمل أداة الجر الخاصة بالسطوح للدلالة على استقرار الكتب فوق سطح الطاولة لا داخلها.",
+      "category": "Grammar & Structure",
+      "difficulty": "سهل",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 145,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Under no circumstances should the students use the laboratory without written consent",
+      "options": [
+        "Warning",
+        "Suggest"
+      ],
+      "answer": "Warning",
+      "hint": "العبارة المشددة 'Under no circumstances' (تحت أي ظرف) تضع قيداً صارماً وتحذيراً واضحاً ضد دخول المختبر دون موافقة خطية.",
+      "category": "Language Functions & Situations",
+      "difficulty": "متوسط",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 146,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Where are the keys ------- were on the table?",
+      "options": [
+        "Who",
+        "That",
+        "Whose"
+      ],
+      "answer": "That",
+      "hint": "الموصوف هنا غير عاقل (the keys)، لذا نختار اسم الوصل الملائم لغير العاقل بدلاً من ضمائر العاقل أو الملكية.",
+      "category": "Grammar & Structure",
+      "difficulty": "سهل",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 147,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Could you drop me at the railway station?",
+      "options": [
+        "Seeking help",
+        "Offer",
+        "Apologies",
+        "Prediction"
+      ],
+      "answer": "Seeking help",
+      "hint": "استخدام 'Could you...?' في صيغة السؤال يعبر عن طلب مساعدة مهذب من الطرف الآخر لتوصيلك إلى المحطة.",
+      "category": "Language Functions & Situations",
+      "difficulty": "سهل",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 148,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "He would be a good father in the future",
+      "options": [
+        "To suggest",
+        "To predict"
+      ],
+      "answer": "To predict",
+      "hint": "وجود الإطار الزمني المستقبلي (in the future) مع الفعل المساعد 'would' يعبر عن توقع وتنبؤ بصفة الشخص مستقبلاً.",
+      "category": "Language Functions & Situations",
+      "difficulty": "متوسط",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 149,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "-------- surprised me was his reaction",
+      "options": [
+        "What",
+        "Where",
+        "Whose"
+      ],
+      "answer": "What",
+      "hint": "في الجملة الاسمية المبدوءة باسم موصول بمعنى (الشيء الذي / ما)، نبدأ بضمير الوصل الاسمي غير المسبوق بمرجع.",
+      "category": "Grammar & Structure",
+      "difficulty": "متوسط",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 150,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "The phrase 'Needless to say' is typically used to express:",
+      "options": [
+        "Advice",
+        "Warning",
+        "Prediction",
+        "Emphasis"
+      ],
+      "answer": "Emphasis",
+      "hint": "عبارة 'Needless to say' (غني عن القول) تُستخدم لترسيخ بديهية الفكرة والتوكيد على وضوحها للمستمع.",
+      "category": "Language Functions & Situations",
+      "difficulty": "متوسط",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 151,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "A: How about __ to the cinema tonight?\nB: That sounds like a great idea!",
+      "options": [
+        "go",
+        "going",
+        "went",
+        "gone"
+      ],
+      "answer": "going",
+      "hint": "تُتبع أداة الاقتراح 'How about' دائماً بصيغة الاسم المشتق من الفعل المنتهي بـ (-ing).",
+      "category": "Grammar & Structure",
+      "difficulty": "سهل",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 152,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Which one of the following is not non-countable:",
+      "options": [
+        "water",
+        "car",
+        "rice",
+        "sugar"
+      ],
+      "answer": "car",
+      "hint": "انتبه لصيغة النفي المزدوج (not non-countable) أي المطلوب هو الاسم المعدود الذي يمكن جمعه وإفراده بين السوائل والحبوب.",
+      "category": "Grammar & Structure",
+      "difficulty": "سهل",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 153,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "My brother ___ his hands while he was cooking",
+      "options": [
+        "is burn",
+        "burnt",
+        "had burnt",
+        "Has burned"
+      ],
+      "answer": "burnt",
+      "hint": "الحدث الطويل المستمر هو الطبخ (was cooking في الماضي المستمر)، والحدث القاطع السريع الذي وقع أثناءه يكون في الماضي البسيط.",
+      "category": "Grammar & Structure",
+      "difficulty": "متوسط",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 154,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Choose the correct sentence:",
+      "options": [
+        "He broke his leg yesterday.",
+        "He has broke his leg yesterday.",
+        "He have broken his leg yesterday.",
+        "He bad broke his leg yesterday."
+      ],
+      "answer": "He broke his leg yesterday.",
+      "hint": "وجود ظرف زمن ماضٍ محدد (yesterday) يفرض استخدام الماضي البسيط (التصريف الثاني للفعل فقط دون has/have).",
+      "category": "Grammar & Structure",
+      "difficulty": "سهل",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 155,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Don't disturb me. I __ to music.",
+      "options": [
+        "listen",
+        "listened",
+        "am listening",
+        "will listen"
+      ],
+      "answer": "am listening",
+      "hint": "التحذير 'Don't disturb me' يشير إلى فعل جارٍ في هذه اللحظة بالذات، وهو ما يستدعي زمن المضارع المستمر.",
+      "category": "Grammar & Structure",
+      "difficulty": "سهل",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 156,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "A: How about studying together this evening?\nB: ___",
+      "options": [
+        "I'd rather not.",
+        "That's a great idea.",
+        "Yes, I studied yesterday.",
+        "I can't speak English."
+      ],
+      "answer": "That's a great idea.",
+      "hint": "المتحدث الأول يطرح اقتراحاً للمذاكرة معاً مساءً، والرد الإيجابي الطبيعي هو استحسان الفكرة، أما بقية الخيارات فهي غير مناسبة أو خارج الزمن.",
+      "category": "Conversations & Inferences",
+      "difficulty": "سهل",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 157,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Speaker 1: Good morning, everyone, I'm pleased to meet you.\nSpeaker 2: Good morning, sir. It's a pleasure to meet you, too. What does this conversation express?",
+      "options": [
+        "Respect",
+        "Surprise",
+        "Disagreement",
+        "Preference"
+      ],
+      "answer": "Respect",
+      "hint": "مخاطبة المتحدث بلقب 'sir' مع الرد اللبق بالتحية الرسمية يعبران بوضوح عن الاحترام المتبادل.",
+      "category": "Language Functions & Situations",
+      "difficulty": "سهل",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 158,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Speaker 1: Does your English teacher give you a lot of homework?\nSpeaker 2: Yes, but I don't care. I enjoy learning English. What does this conversation express?",
+      "options": [
+        "Indifference",
+        "Preference",
+        "Disagreement",
+        "Surprise"
+      ],
+      "answer": "Indifference",
+      "hint": "عبارة 'I don't care' تعكس عدم اكتراث المتحدث بكثرة الواجبات المنزلية ولامبالاته بالعبء لأنه مستمتع بالتعلم.",
+      "category": "Language Functions & Situations",
+      "difficulty": "متوسط",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 159,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "What does the proverb \"The pen is mightier than the sword\" mean?",
+      "options": [
+        "Writing is more powerful than fighting",
+        "Swords are dangerous",
+        "Pens are valuable",
+        "Fighting is important"
+      ],
+      "answer": "Writing is more powerful than fighting",
+      "hint": "يرمز القلم إلى الفكر والكلمة المكتوبة ويرمز السيف إلى القوة العسكرية، فالمثل يفضل أثر الكلمة والإقناع على القتال.",
+      "category": "Vocabulary & Idioms",
+      "difficulty": "سهل",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 160,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Enthusiasm means ..",
+      "options": [
+        "What time we will travel",
+        "I can't wait to travel",
+        "Packing baggage is so boring"
+      ],
+      "answer": "I can't wait to travel",
+      "hint": "تعني كلمة 'Enthusiasm' الحماس والشغف الشديد، وهو ما تعبر عنه عبارة نفاد الصبر لانتظار السفر.",
+      "category": "Vocabulary & Idioms",
+      "difficulty": "سهل",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 161,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Lina: \"Watch out, the floor is wet!\"\nSalma: Yes, I have noticed that.",
+      "options": [
+        "Predicting the future",
+        "Giving a talk",
+        "Warning someone",
+        "Describing an event"
+      ],
+      "answer": "Warning someone",
+      "hint": "فعل الأمر التحذيري 'Watch out!' للتنبيه من أرضية مبللة هدفه المباشر تحذير الشخص من الانزلاق.",
+      "category": "Language Functions & Situations",
+      "difficulty": "سهل",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 162,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Listen I will give you -------- advice",
+      "options": [
+        "A little",
+        "little",
+        "A few",
+        "Few"
+      ],
+      "answer": "A little",
+      "hint": "كلمة 'advice' في الإنجليزية اسم غير معدود، وللدلالة على قدر قليل لكنه كافٍ ومثبت نستخدم الأداة المناسبة لغير المعدود بصيغتها الإيجابية.",
+      "category": "Grammar & Structure",
+      "difficulty": "متوسط",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 163,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "He is going to the meeting tonight. \"He\" is:",
+      "options": [
+        "Possessive pronoun",
+        "Demonstrative pronoun",
+        "Relative pronoun",
+        "Personal subject pronoun"
+      ],
+      "answer": "Personal subject pronoun",
+      "hint": "الضمير 'He' وقع في بداية الجملة قبل الفعل بصفته من قام بالحدث، فهو ضمير فاعل شخصي.",
+      "category": "Grammar & Structure",
+      "difficulty": "سهل",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 164,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Father: What? You crashed the car again?\nSon: ------------------\nFather: I'm sure it wasn't. This is the third accident you have had this year.\nSon: You're very angry now, Dad. We had better talk about this later on.",
+      "options": [
+        "I do apologize. I promise it won't happen again.",
+        "The car is gone.",
+        "But it wasn't my fault. You've got to believe me.",
+        "Was it worth the money and time you had wasted?"
+      ],
+      "answer": "But it wasn't my fault. You've got to believe me.",
+      "hint": "انتبه لرد الأب الذي يلي الفراغ: 'I'm sure it wasn't'؛ أي أنه ينفي نفي الابن عن نفسه (لم يكن خطئي)، ما يربط سياق الحوار بدقة.",
+      "category": "Conversations & Inferences",
+      "difficulty": "متوسط",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 165,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Which of the following would be the most precise and professional question to ask about the artifact, showing that you have some knowledge of the period?",
+      "options": [
+        "What is this?",
+        "Can you tell me something about this?",
+        "What period does this artifact date back to, and what was its historical or cultural significance in Babylonian society?",
+        "Is this an old Babylonian thing?"
+      ],
+      "answer": "What period does this artifact date back to, and what was its historical or cultural significance in Babylonian society?",
+      "hint": "اختر السؤال الأكاديمي الدقيق الذي يوظف مصطلحات تخصصية (artifact / historical or cultural significance) ويشير إلى الحقبة البابلية بمعرفة مسبقة.",
+      "category": "Conversations & Inferences",
+      "difficulty": "متوسط",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 166,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "A: How are things?\nB: ....",
+      "options": [
+        "fine thanks, and how about you?",
+        "nice to meet you",
+        "Pleasure",
+        "welcome"
+      ],
+      "answer": "fine thanks, and how about you?",
+      "hint": "السؤال 'How are things?' تحية ودية للاستفسار عن الحال، فيكون الرد بالطمأنة والشكر ثم رد السؤال للمتحدث.",
+      "category": "Conversations & Inferences",
+      "difficulty": "سهل",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 167,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "It's been a long time since we've seen you. When are you planning to meet up with ----------",
+      "options": [
+        "Us",
+        "Our",
+        "Ours",
+        "We"
+      ],
+      "answer": "Us",
+      "hint": "جاء الفراغ مباشرة بعد حرف الجر 'with' في موضع المفعول به، لذا يلزم اختيار ضمير المفعول لا ضمير الفاعل أو الملكية.",
+      "category": "Grammar & Structure",
+      "difficulty": "سهل",
+      "stage": 5,
+      "is_corrected": false
+    },
+    {
+      "id": 168,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Nurses usually -------------- patients in the hospital",
+      "options": [
+        "Look of",
+        "Look after",
+        "Look for"
+      ],
+      "answer": "Look after",
+      "hint": "عمل الممرضات مع المرضى هو العناية والاهتمام بهم، والفعل المركب الذي يؤدي معنى الرعاية هو 'look after' لا البحث عنهم.",
+      "category": "Grammar & Structure",
+      "difficulty": "سهل",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 169,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Speaker 1: did you see the movie?\nSpeaker 2: of course it was thrilling.",
+      "options": [
+        "Anger",
+        "Disappointed",
+        "Thrilled",
+        "Confused"
+      ],
+      "answer": "Thrilled",
+      "hint": "وصف الفيلم بكلمة 'thrilling' (مشوق ومثير للغاية) يعكس انطباعاً متحمساً ومنتشياً لدى المتحدث.",
+      "category": "Language Functions & Situations",
+      "difficulty": "سهل",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 170,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Sara ......... had long hair since the first time I met her.",
+      "options": [
+        "Had",
+        "Has",
+        "Have",
+        "None"
+      ],
+      "answer": "Has",
+      "hint": "وجود الأداة 'since' مع استمرار الحالة حتى الحاضر يستوجب المضارع التام، والفاعل المفرد الغائب (Sara) يأخذ الفعل المساعد المفرد قبل (had).",
+      "category": "Grammar & Structure",
+      "difficulty": "سهل",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 171,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "I can't believe that .......... my keys at home.",
+      "options": [
+        "I have forgotten",
+        "I forgot",
+        "I forget",
+        "None"
+      ],
+      "answer": "I have forgotten",
+      "hint": "الحدث وقع في الماضي ولكن أثره ما زال حاضراً الآن (أنا الآن بلا مفاتيح وأستغرب الموقف)، لذا يفضل زمن المضارع التام.",
+      "category": "Grammar & Structure",
+      "difficulty": "متوسط",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 172,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "That's unfair! تندرج تحت أي وظيفة من وظائف اللغة؟",
+      "options": [
+        "Complaint",
+        "Suggestion",
+        "Opinion",
+        "Apology"
+      ],
+      "answer": "Complaint",
+      "hint": "التعبير 'That's unfair!' (هذا ظلم / غير منصف) يُقال احتجاجاً على وضع غير مرضٍ، أي أنه يمثل الشكوى والاعتراض.",
+      "category": "Language Functions & Situations",
+      "difficulty": "سهل",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 173,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Speaker 1: Will you submit the project on time?\nSpeaker 2: \"I WILL submit the project on time!\"",
+      "options": [
+        "Obligation",
+        "Emphasis",
+        "Suggestion",
+        "Prediction"
+      ],
+      "answer": "Emphasis",
+      "hint": "كتابة الفعل المساعد 'WILL' بأحرف كبيرة ونبرة جازمة هدفها التشديد والتوكيد القاطع على الالتزام بالموعد.",
+      "category": "Language Functions & Situations",
+      "difficulty": "متوسط",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 174,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "It's ------------------ interesting film",
+      "options": [
+        "A",
+        "An",
+        "The",
+        "Zero article"
+      ],
+      "answer": "An",
+      "hint": "الاسم المعدود المفرد (interesting film) يبدأ نطقاً بصوت متحرك في الصفة (i)، لذا نضع قبله أداة النكرة الخاصة بالأصوات المتحركة.",
+      "category": "Grammar & Structure",
+      "difficulty": "سهل",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 175,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "I need some money; can you lend me 3000 dollars?",
+      "options": [
+        "Request help",
+        "Order",
+        "Forgive",
+        "Remind"
+      ],
+      "answer": "Request help",
+      "hint": "طرح السؤال بصيغة 'can you lend me...?' يمثل طلباً للمساعدة المالية وليس أمراً أو تذكيراً.",
+      "category": "Language Functions & Situations",
+      "difficulty": "سهل",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 176,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Your friend is from Basra. Ask him where he is living now",
+      "options": [
+        "Where are live now",
+        "Where you living now",
+        "Where did he lived",
+        "Where are you living now"
+      ],
+      "answer": "Where are you living now",
+      "hint": "عند توجيه سؤال مباشر لصديق عن مكان إقامته الحالي، يجب تقديم الفعل المساعد 'are' على الضمير 'you' ثم الفعل المضاف إليه (-ing).",
+      "category": "Grammar & Structure",
+      "difficulty": "سهل",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 177,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "She had her car ------------------",
+      "options": [
+        "Repairs",
+        "Repairing",
+        "Repaired",
+        "Repair"
+      ],
+      "answer": "Repaired",
+      "hint": "في صيغة السببية (Causative have: had + مفعول به غير عاقل + تصريف ثالث) نختار التصريف الثالث لأن السيارة قد أُصلحت بواسطة شخص آخر.",
+      "category": "Grammar & Structure",
+      "difficulty": "متوسط",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 178,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Roony: Are we going now?\nMother: Yes, don't forget to lock your room",
+      "options": [
+        "Instruct",
+        "Remind",
+        "Announce",
+        "Inform"
+      ],
+      "answer": "Remind",
+      "hint": "استخدام التعبير 'don't forget to...' غايته تنبيه السامع وتذكيره بأمر قد يسهو عنه قبل المغادرة.",
+      "category": "Language Functions & Situations",
+      "difficulty": "سهل",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 179,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "If you study hard, you ----------- the exam.",
+      "options": [
+        "Will pass",
+        "Would pass",
+        "Would have passed"
+      ],
+      "answer": "Will pass",
+      "hint": "الجملة الشرطية من النوع الأول (First Conditional): فعل الشرط مضارع بسيط (study)، لذا يكون جواب الشرط مستقبلاً بسيطاً بـ (will + المصدر).",
+      "category": "Grammar & Structure",
+      "difficulty": "سهل",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 180,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Walid: We don't have to decide on Mom's gift until next week, right?\nBrother: Yes, I know, but how will we know what to get her?\nWalid: Why don't we just ask her what she wants?",
+      "options": [
+        "Buying a gift without asking anyone",
+        "He suggested asking his mother first",
+        "Waiting until the last minute to buy the gift",
+        "Asking their father to choose the gift"
+      ],
+      "answer": "He suggested asking his mother first",
+      "hint": "سؤال وليد الأخير بصيغة الاقتراح 'Why don't we just ask her...' يعني أنه يقترح استشارة الأم مباشرة لمعرفة رغبتها.",
+      "category": "Conversations & Inferences",
+      "difficulty": "متوسط",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 181,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Tom: ___ Does she have any siblings?\nAdam: She has one brother and two sisters.",
+      "options": [
+        "How long have you known her?",
+        "What's her favorite color?",
+        "Is she from this city?",
+        "Does she come from a big family?"
+      ],
+      "answer": "Does she come from a big family?",
+      "hint": "اربط الفراغ بالسؤال الذي يتلوه عن عدد الإخوة والأخوات وبجواب آدم، لتعرف أن التساؤل يدور حول حجم عائلتها.",
+      "category": "Conversations & Inferences",
+      "difficulty": "سهل",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 182,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "She ends ___ her study conclusion with a recommendation.",
+      "options": [
+        "up",
+        "at",
+        "of",
+        "in spite"
+      ],
+      "answer": "up",
+      "hint": "الفعل المركب 'end up' يعني الوصول إلى خاتمة أو انتهاء المطاف بشيء معين، وهو لا يتعدى بأحرف الجر الأخرى هنا.",
+      "category": "Grammar & Structure",
+      "difficulty": "متوسط",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 183,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Layla: \"I like to travel twice a year.\"\nLuma: \"I like to travel twice a month to get outside.\"",
+      "options": [
+        "Luma feels bored to stay at home.",
+        "Layla does travel for studying.",
+        "Luma may travel for business.",
+        "Layla does travel 10 times a year."
+      ],
+      "answer": "Luma feels bored to stay at home.",
+      "hint": "تصريح لمى بأنها تسافر مرتين شهرياً 'to get outside' (للخروج من البيت) يدل على ضجرها من البقاء في المنزل.",
+      "category": "Conversations & Inferences",
+      "difficulty": "متوسط",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 184,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Sally: \"In my opinion, green is the best color. My favorite color is black.\"",
+      "options": [
+        "A fact",
+        "A warning",
+        "An opinion",
+        "Instructions"
+      ],
+      "answer": "An opinion",
+      "hint": "وجود عبارة التمهيد الذاتية 'In my opinion' وكلمة 'favorite' يصنفان الكلام كله ضمن إبداء الرأي الشخصي لا الحقائق.",
+      "category": "Language Functions & Situations",
+      "difficulty": "سهل",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 185,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Ahmed: How is your new job? Do you get a good salary?\nAli: yes, I do. But it's not a bed of roses.\nWhat does Ali mean?",
+      "options": [
+        "He wants to sleep",
+        "His job is exhausting",
+        "He thinks his bed is full of roses",
+        "His salary is very low"
+      ],
+      "answer": "His job is exhausting",
+      "hint": "التعبير المجازي 'not a bed of roses' يعني أن العمل ليس مريحاً ولا سهلاً كما يُظن، بل فيه مشقة وإرهاق رغم جودة الراتب.",
+      "category": "Vocabulary & Idioms",
+      "difficulty": "متوسط",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 186,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Boss: \"Can you stay late to work on this project tonight?\"\nEmployee: \"I'm afraid I have plans this evening that I can't change.\"",
+      "options": [
+        "He is unable to work late",
+        "He wants to work extra",
+        "His plans are less important",
+        "He can come in early instead"
+      ],
+      "answer": "He is unable to work late",
+      "hint": "الموظف يعتذر بأسلوب مهذب ('I'm afraid') معللًا بارتباطات مسائية ثابتة لا يستطيع إلغاءها، أي أنه غير قادر على البقاء للعمل متأخراً.",
+      "category": "Conversations & Inferences",
+      "difficulty": "سهل",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 187,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "She is smart ------------ works hard",
+      "options": [
+        "but",
+        "and",
+        "although",
+        "however"
+      ],
+      "answer": "and",
+      "hint": "الصفتان هنا (ذكية / تجتهد في العمل) متوافقتان وإيجابيتان ولا تناقض بينهما، فنستخدم أداة العطف والجمع لا أدوات الاستدراك.",
+      "category": "Grammar & Structure",
+      "difficulty": "سهل",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 188,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Woman: Why is Liza feeling so happy?\nMan: she just started working in a real good company.\nWhat does the man say about Liza?",
+      "options": [
+        "She always likes her job in the company",
+        "She began a new job",
+        "She bought a new company",
+        "She got married"
+      ],
+      "answer": "She began a new job",
+      "hint": "عبارة 'just started working' تساوي في المعنى أنها بدأت للتو عملاً أو وظيفة جديدة.",
+      "category": "Conversations & Inferences",
+      "difficulty": "سهل",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 189,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "(May I use your pen?) Yes of course.",
+      "options": [
+        "To request",
+        "To command",
+        "To suggest",
+        "To offer"
+      ],
+      "answer": "To request",
+      "hint": "الاستئذان المهذب بصيغة 'May I...?' هو أسلوب طلب الإذن لاستعارة القلم.",
+      "category": "Language Functions & Situations",
+      "difficulty": "سهل",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 190,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Speaker 1: Lilly: We are in (the same) group, right?\nSpeaker 2: Rose: we'll enjoy working together.",
+      "options": [
+        "To advice",
+        "To blame",
+        "To express similarity",
+        "To express difference."
+      ],
+      "answer": "To express similarity",
+      "hint": "الكلمة الموضوعة بين قوسين '(the same)' تدل على الاشتراك والتماثل في المجموعة نفسها.",
+      "category": "Language Functions & Situations",
+      "difficulty": "سهل",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 191,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "She visits her uncle three times .....",
+      "options": [
+        "In week",
+        "A week"
+      ],
+      "answer": "A week",
+      "hint": "للتعبير عن التكرار والمعدل الزمني (ثلاث مرات في الأسبوع) نستخدم أداة النكرة بمعنى 'لكل' (a/per week) بدون حرف جر.",
+      "category": "Grammar & Structure",
+      "difficulty": "سهل",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 192,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Students __ submit their homework by Sunday.",
+      "options": [
+        "Must",
+        "Should",
+        "Might",
+        "Can"
+      ],
+      "answer": "Must",
+      "hint": "تحديد موعد نهائي إلزامي لتسليم الواجبات الدراسية (by Sunday) يعبر عن قاعدة واجبة النفاذ تستلزم فعل الإلزام القوي.",
+      "category": "Grammar & Structure",
+      "difficulty": "سهل",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 193,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "She forgot __ bag at home.",
+      "options": [
+        "Her",
+        "Hers",
+        "Herself",
+        "Himself"
+      ],
+      "answer": "Her",
+      "hint": "وقع الفراغ مباشرة قبل الاسم المملوك (bag)، فالمطلوب صفة ملكية متبوعة باسم لا ضمير ملكية مستقل أو ضمير انعكاسي.",
+      "category": "Grammar & Structure",
+      "difficulty": "سهل",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 194,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Hemingway's novel is good. (Give them a try.)",
+      "options": [
+        "Suggest",
+        "Invite",
+        "Compliment",
+        "Request"
+      ],
+      "answer": "Suggest",
+      "hint": "العبارة الودية '(Give them a try.)' (جرب قراءتها) تُستعمل لترشيح واقتراح تجربة عمل أدبي أو نشاط.",
+      "category": "Language Functions & Situations",
+      "difficulty": "سهل",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 195,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Which of the following sentences is in the past simple tense?",
+      "options": [
+        "I went home.",
+        "I go home.",
+        "I goes home.",
+        "I am going home"
+      ],
+      "answer": "I went home.",
+      "hint": "ابحث عن الجملة التي تحوي التصريف الثاني الشاذ للفعل (go)، دون أفعال مساعدة أو زمن مستمر.",
+      "category": "Grammar & Structure",
+      "difficulty": "سهل",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 196,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "She didn't come to the party ---------- she was sick",
+      "options": [
+        "Until",
+        "Because",
+        "Specially",
+        "With"
+      ],
+      "answer": "Because",
+      "hint": "الشطر الثاني (كانت مريضة) يوضح سبب عدم حضورها الحفل، فنربط النتيجة بعلتها بأداة التعليل.",
+      "category": "Grammar & Structure",
+      "difficulty": "سهل",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 197,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Frederick museums of furniture is a collection catalog, ---------- was published in 1963.",
+      "options": [
+        "Who",
+        "Which",
+        "Where",
+        "How"
+      ],
+      "answer": "Which",
+      "hint": "بعد الفاصلة في جملة الوصل الإضافية لغير العاقل (a collection catalog) نستخدم ضمير الوصل الخاص بالأشياء غير العاقلة.",
+      "category": "Grammar & Structure",
+      "difficulty": "سهل",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 198,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "I put my book ------------------ the table",
+      "options": [
+        "In",
+        "On",
+        "With",
+        "To"
+      ],
+      "answer": "On",
+      "hint": "وضع الكتاب فوق سطح الطاولة يقتضي حرف الجر الدال على الاستعلاء والملامسة للسطح.",
+      "category": "Grammar & Structure",
+      "difficulty": "سهل",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 199,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Friend: Are you free for lunch tomorrow?\nMe: I have a doctor's appointment that I can't miss. Raincheck for later this week?\nQ: What do I mean?",
+      "options": [
+        "I'm refusing but offering an alternative",
+        "My appointment is more important",
+        "I don't like having lunch with this friend",
+        "I can go to the lunch"
+      ],
+      "answer": "I'm refusing but offering an alternative",
+      "hint": "المصطلح 'Raincheck for later this week?' يعني الاعتذار عن الموعد الحالي مع اقتراح تأجيله لموعد بديل قريب.",
+      "category": "Conversations & Inferences",
+      "difficulty": "متوسط",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 200,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "If I ----------- the time, I would join an English course.",
+      "options": [
+        "Had",
+        "Have",
+        "Am",
+        "Do"
+      ],
+      "answer": "Had",
+      "hint": "جواب الشرط فيه (would + المصدر)، وهذه هي الحالة الشرطية الثانية التي يتعين فيها وضع فعل الشرط في الماضي البسيط.",
+      "category": "Grammar & Structure",
+      "difficulty": "سهل",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 201,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "In the Abbasid caliphate, Baghdad was ----------------------------",
+      "options": [
+        "The center of culture and learning",
+        "A normal city"
+      ],
+      "answer": "The center of culture and learning",
+      "hint": "تاريخياً عُرفت بغداد في العصر العباسي بازدهار العلوم والآداب وكونها مركزاً للثقافة والتعلم، لا مدينة عادية.",
+      "category": "Conversations & Inferences",
+      "difficulty": "سهل",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 202,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "They are late as usual. I don't think we should -------------------- them",
+      "options": [
+        "wait for",
+        "await for",
+        "wait with",
+        "wait on"
+      ],
+      "answer": "wait for",
+      "hint": "الفعل 'wait' يتعدى للمفعول بحرف الجر (for)، بينما الفعل 'await' يتعدى بنفسه ولا يتبعه 'for'، و'wait on' يعني يخدم في مطعم.",
+      "category": "Grammar & Structure",
+      "difficulty": "متوسط",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 203,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Speaker 1: it (unnecessary) to call the police\nSpeaker 2: no, we need more protection.",
+      "options": [
+        "To express necessity",
+        "To deny necessity",
+        "To request",
+        "To remind"
+      ],
+      "answer": "To deny necessity",
+      "hint": "الكلمة الموضوعة بين قوسين '(unnecessary)' تنفي الحاجة أو الضرورة لاستدعاء الشرطة، على عكس 'necessary'.",
+      "category": "Language Functions & Situations",
+      "difficulty": "سهل",
+      "stage": 6,
+      "is_corrected": false
+    },
+    {
+      "id": 204,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "She denied --------------------- the money",
+      "options": [
+        "Take",
+        "To take",
+        "Taking",
+        "Took"
+      ],
+      "answer": "Taking",
+      "hint": "الفعل 'deny' (ينكر) من الأفعال التي يتبعها دائماً صيغة الاسم المشتق (-ing / Gerund) وليس المصدر المسبوق بـ (to).",
+      "category": "Grammar & Structure",
+      "difficulty": "متوسط",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 205,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "I'll call you when I ---------- home.",
+      "options": [
+        "Get",
+        "got",
+        "I'll have got",
+        "I'm getting"
+      ],
+      "answer": "Get",
+      "hint": "في الجمل الزمنية المستقبلية بعد أدوات الربط مثل 'when' أو 'as soon as'، نستخدم المضارع البسيط في جملة الشرط الزمني بدلاً من المستقبل.",
+      "category": "Grammar & Structure",
+      "difficulty": "متوسط",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 206,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "I have been waiting him ---------- one hour",
+      "options": [
+        "for",
+        "since",
+        "with",
+        "on"
+      ],
+      "answer": "for",
+      "hint": "تُستخدم الأداة الدالة على المدة الزمنية الكاملة (one hour) قبل الفترات المحسوبة، بينما تُستعمل 'since' مع نقطة بداية الزمن.",
+      "category": "Grammar & Structure",
+      "difficulty": "سهل",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 207,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "There were -------------------- students in the classroom",
+      "options": [
+        "Little",
+        "Few",
+        "Much",
+        "Most"
+      ],
+      "answer": "Few",
+      "hint": "كلمة 'students' جمع معدود، وأداة القلة التي تناسب الأسماء المعدودة الجمع هي التي تُستعمل مع الجمع لا غير المعدود (little/much).",
+      "category": "Grammar & Structure",
+      "difficulty": "سهل",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 208,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "The synonym of ubiquitous is:",
+      "options": [
+        "scarce",
+        "limited",
+        "rare",
+        "abundant"
+      ],
+      "answer": "abundant",
+      "hint": "تعني 'ubiquitous' الموجود في كل مكان أو المنتشر بكثرة، لذا فمرادفها هو الوافر والكثير وليس النادر أو المحدود.",
+      "category": "Vocabulary & Idioms",
+      "difficulty": "صعب",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 209,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Featured at the Henry Ford Museum __ of antique cars dating from 1865.",
+      "options": [
+        "Is an exhibit",
+        "An exhibit",
+        "An exhibit is",
+        "Which is an exhibit"
+      ],
+      "answer": "Is an exhibit",
+      "hint": "عند تقدم الوصف المبدوء باسم المفعول 'Featured at...' على المسند، يحدث قلب نحوي (Inversion) فيأتي الفعل 'is' أولاً متبوعاً بالفاعل 'an exhibit'.",
+      "category": "Grammar & Structure",
+      "difficulty": "صعب",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 210,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "With the passing of time and the encroachment of people, the habitat of gorillas ........... to decrease.",
+      "options": [
+        "continuing",
+        "which continue",
+        "continues",
+        "that it has continued"
+      ],
+      "answer": "continues",
+      "hint": "الفاعل الرئيسي للجملة مفرد وهو 'the habitat' (لا gorillas ولا people)، والجملة تحتاج إلى فعل رئيسي مصرف في المضارع المفرد ينتهي بـ (-s).",
+      "category": "Grammar & Structure",
+      "difficulty": "صعب",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 211,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Walid: Don't put all your eggs in one basket. What does he mean?",
+      "options": [
+        "He doesn't like eggs",
+        "Don't put all your money in one project",
+        "He wants a new basket"
+      ],
+      "answer": "Don't put all your money in one project",
+      "hint": "المثل الإنجليزي الشهير يحذر من المجازفة بكل الموارد أو الأموال في مشروع واحد تحسباً للخسارة.",
+      "category": "Vocabulary & Idioms",
+      "difficulty": "سهل",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 212,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Choose the correct sentence:",
+      "options": [
+        "If the bus will come, I will go.",
+        "If the bus comes, I will go.",
+        "If the bus came, I will go.",
+        "If the bus come, I will go."
+      ],
+      "answer": "If the bus comes, I will go.",
+      "hint": "في الحالة الشرطية الأولى نستخدم المضارع البسيط في جملة (If) دون 'will'، ومع الفاعل المفرد 'the bus' نضيف (-s) للفعل.",
+      "category": "Grammar & Structure",
+      "difficulty": "سهل",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 213,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "I have a friend __ sister speaks Spanish. Choose the correct answer.",
+      "options": [
+        "who",
+        "whom",
+        "whose",
+        "which"
+      ],
+      "answer": "whose",
+      "hint": "العلاقة بين 'friend' و'sister' هي علاقة ملكية وصلة قرابة (صديقٌ أخته تتحدث الإسبانية)، فنستخدم ضمير الوصل الدال على الملكية.",
+      "category": "Grammar & Structure",
+      "difficulty": "سهل",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 214,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "A: Do you love your brother?\nB: Of course! Blood is thicker than water. This means that __.",
+      "options": [
+        "Family ties are the strongest relationships.",
+        "Friends are more important than family.",
+        "Brothers don't need each other.",
+        "Water is more important than blood."
+      ],
+      "answer": "Family ties are the strongest relationships.",
+      "hint": "المثل 'Blood is thicker than water' (الدم أثقل من الماء) يعبر عن أن روابط الدم والعائلة أقوى من أي علاقة أخرى.",
+      "category": "Vocabulary & Idioms",
+      "difficulty": "سهل",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 215,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Patient: I have had sleeping disorder for nearly 3 months.\nDoctor: have you taken anything for it?\nPatient: no, I wanted to see the doctor first. How does the patient feel?",
+      "options": [
+        "Have you taken anything to eliminate the pain",
+        "The patient had trouble sleeping",
+        "The patient can sleep well",
+        "The doctor didn't help the patient"
+      ],
+      "answer": "The patient had trouble sleeping",
+      "hint": "شكوى المريض من 'sleeping disorder' لمدة 3 أشهر تعني حرفياً أنه كان يعاني صعوبة واضطراباً في النوم.",
+      "category": "Conversations & Inferences",
+      "difficulty": "سهل",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 216,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Lina: I'm trying to find some books about fashion but I can't\nLara: I can lend you some",
+      "options": [
+        "Lina likes to read about modern clothes",
+        "Lina is willing to help",
+        "Lara doesn't like books",
+        "Lina doesn't like clothes"
+      ],
+      "answer": "Lina likes to read about modern clothes",
+      "hint": "بحث لينا عن كتب تتناول عالم الموضة والأزياء (fashion) يدل على اهتمامها بالقراءة عن الملابس الحديثة.",
+      "category": "Conversations & Inferences",
+      "difficulty": "سهل",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 217,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "I met a girl yesterday. (the girl) was very friendly.",
+      "options": [
+        "Generalization",
+        "Expressions of quantity",
+        "Specification",
+        "Introduce something new"
+      ],
+      "answer": "Specification",
+      "hint": "عند ذكر الاسم أول مرة بنكرة (a girl) ثم إعادته معرفاً بـ (the girl)، فإن أداة التعريف هنا تفيد التخصيص والتحديد لاسم سبق ذكره.",
+      "category": "Grammar & Structure",
+      "difficulty": "متوسط",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 218,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Excuse me, may I use your mobile phone?",
+      "options": [
+        "warning",
+        "suggestion",
+        "request"
+      ],
+      "answer": "request",
+      "hint": "استخدام 'Excuse me, may I...?' صيغة مؤدبة لطلب الإذن والرجاء لاستعمال هاتف الشخص الآخر.",
+      "category": "Language Functions & Situations",
+      "difficulty": "سهل",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 219,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Ahmed would help her",
+      "options": [
+        "Command",
+        "Request",
+        "Offer",
+        "Suggest"
+      ],
+      "answer": "Offer",
+      "hint": "الإعراب عن استعداد شخص لتقديم المساعدة لشخص آخر ('would help her') يندرج تحت عرض العون والمساعدة.",
+      "category": "Language Functions & Situations",
+      "difficulty": "متوسط",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 220,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "What is the common way to thank someone",
+      "options": [
+        "Sorry",
+        "Hello",
+        "Thank you",
+        "Ok"
+      ],
+      "answer": "Thank you",
+      "hint": "المطلوب هو العبارة القياسية الشائعة للتعبير عن الشكر والامتنان في المواقف اليومية.",
+      "category": "Language Functions & Situations",
+      "difficulty": "سهل",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 221,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "What are you doing? none of your business",
+      "options": [
+        "blame",
+        "insult with anger",
+        "order",
+        "greet"
+      ],
+      "answer": "insult with anger",
+      "hint": "الرد الحاد 'none of your business' (لا شأن لك / ليس من اختصاصك) يصدر بنبرة غاضبة وجارحة لردع المتدخل.",
+      "category": "Language Functions & Situations",
+      "difficulty": "متوسط",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 222,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "You must study hard",
+      "options": [
+        "obligation",
+        "remind",
+        "plead",
+        "surprise"
+      ],
+      "answer": "obligation",
+      "hint": "الفعل المساعد 'must' يفرض إلزاماً ووجوباً قوياً على المخاطب بالاجتهاد في الدراسة.",
+      "category": "Language Functions & Situations",
+      "difficulty": "سهل",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 223,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "The fire .... electrical fault.",
+      "options": [
+        "Is cause by",
+        "Causing",
+        "Was Caused by",
+        "Cause"
+      ],
+      "answer": "Was Caused by",
+      "hint": "الحريق لم يتسبب بنفسه بل تسبب فيه عطل كهربائي، فالمعنى مبني للمجهول في الماضي: (was + التصريف الثالث + by)، مع استبعاد الصيغ غير النحوية.",
+      "category": "Grammar & Structure",
+      "difficulty": "سهل",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 224,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "You need to see a doctor",
+      "options": [
+        "necessity",
+        "Apologize"
+      ],
+      "answer": "necessity",
+      "hint": "التعبير 'You need to...' يدل على وجود حاجة ماسة وضرورة ملحة لمراجعة الطبيب لا اعتذاراً.",
+      "category": "Language Functions & Situations",
+      "difficulty": "سهل",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 225,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "The history of ancient Egypt has been revealed only through ----------- remains",
+      "options": [
+        "Archeological",
+        "Archeology",
+        "Archeologically",
+        "Archeologist"
+      ],
+      "answer": "Archeological",
+      "hint": "جاء الفراغ قبل الاسم (remains) لوصف نوع تلك الآثار والبقايا، لذا نحتاج إلى الصفة المشتقة لا الاسم أو الحال.",
+      "category": "Grammar & Structure",
+      "difficulty": "متوسط",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 226,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Son: Are we leaving today?\nMother: yes don't forget to close the door",
+      "options": [
+        "To remind",
+        "To suggest",
+        "To blame",
+        "To thank"
+      ],
+      "answer": "To remind",
+      "hint": "تنبيه الأم بقولها 'don't forget to...' هدفه تذكير الابن بإغلاق الباب قبل المغادرة.",
+      "category": "Language Functions & Situations",
+      "difficulty": "سهل",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 227,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Please be quiet",
+      "options": [
+        "Request",
+        "Blame",
+        "Warn",
+        "Welcome"
+      ],
+      "answer": "Request",
+      "hint": "إضافة كلمة التلطف 'Please' لفعل الأمر تحول العبارة إلى طلب مهذب بالتزام الهدوء.",
+      "category": "Language Functions & Situations",
+      "difficulty": "سهل",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 228,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "There are some vacant rooms........in flats and share houses",
+      "options": [
+        "both",
+        "between",
+        "either",
+        "neither"
+      ],
+      "answer": "both",
+      "hint": "تُربط عبارة 'flats' و'share houses' بحرف العطف 'and'، وأداة الاقتران الثنائية التي تتبعها 'and' هي 'both ... and'.",
+      "category": "Grammar & Structure",
+      "difficulty": "سهل",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 229,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Mother: I don't want you to come back home so late again.\nDaughter: It was not late, mom. It was only ten o'clock.\nMother: It was too late for a girl at your age. I don't want to discuss this.",
+      "options": [
+        "It was very early for her age.",
+        "It was too late for a girl at her age.",
+        "It was the right time to come home",
+        "It was not important at all."
+      ],
+      "answer": "It was too late for a girl at her age.",
+      "hint": "موقف الأم الحازم في ختام الحوار يؤكد رأيها بأن الساعة العاشرة وقت متأخر جداً لفتاة في عمر ابنتها.",
+      "category": "Conversations & Inferences",
+      "difficulty": "سهل",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 230,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Do your homework before you go to sleep.",
+      "options": [
+        "Complaint",
+        "Apology",
+        "Advice",
+        "Offer"
+      ],
+      "answer": "Advice",
+      "hint": "توجيه شخص لإنجاز واجبه قبل النوم توجيه إرشادي مفيد ونصيحة أبوية أو تربوية.",
+      "category": "Language Functions & Situations",
+      "difficulty": "سهل",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 231,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "She speaks three languages. This sentence expresses:",
+      "options": [
+        "Obligation",
+        "Interest",
+        "Express ability",
+        "Order"
+      ],
+      "answer": "Express ability",
+      "hint": "التحدث بثلاث لغات مهارة وقدرة لغوية تمتلكها المتحدثة، لذا فالجملة تعبر عن القدرة والاستطاعة.",
+      "category": "Language Functions & Situations",
+      "difficulty": "سهل",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 232,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Thanks a bunch",
+      "options": [
+        "Order",
+        "Gratitude",
+        "Remind",
+        "Forgive"
+      ],
+      "answer": "Gratitude",
+      "hint": "عبارة 'Thanks a bunch' تعبير ودي غير رسمي بمعنى (شكراً جزيلاً)، وهو يعبر عن الامتنان والشكر.",
+      "category": "Language Functions & Situations",
+      "difficulty": "سهل",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 233,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "She was doing the homework when the phone --------------",
+      "options": [
+        "ringing",
+        "rang",
+        "was ringing",
+        "ringed"
+      ],
+      "answer": "rang",
+      "hint": "عند التداخل بين حدث مستمر (was doing) وحدث مفاجئ قطعه بعد 'when'، نضع الفعل القاطع في الماضي البسيط، وانتبه إلى أن تصريف (ring) شاذ.",
+      "category": "Grammar & Structure",
+      "difficulty": "سهل",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 234,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Engineer1: Don't you think he is over insistent?\nEngineer2: We handed him all the reports, and he was invariably willing to discuss the possibilities of implementing the plan.\nThe word \"invariably\" means:",
+      "options": [
+        "without exception",
+        "After some time",
+        "steadily",
+        "noticeably"
+      ],
+      "answer": "without exception",
+      "hint": "الظرف 'invariably' مشتق من (in- + vary) أي بلا تغير أو تبدل، ويعني دائماً وفي كل مرة دون استثناء.",
+      "category": "Vocabulary & Idioms",
+      "difficulty": "صعب",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 235,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "It will help you close the window",
+      "options": [
+        "Obligation",
+        "Request",
+        "Infer"
+      ],
+      "answer": "Request",
+      "hint": "في سياق المواقف التواصلية، تصب العبارة في إطار طلب إغلاق النافذة والتعاون في ذلك وليس فرض إلزام أو استنتاج.",
+      "category": "Language Functions & Situations",
+      "difficulty": "متوسط",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 236,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "you may live long",
+      "options": [
+        "Wish",
+        "Regret"
+      ],
+      "answer": "Wish",
+      "hint": "استخدام 'may' في بداية الدعاء للشخص بطول العمر يعبر عن التمني والرجاء الطيب لا الندم.",
+      "category": "Language Functions & Situations",
+      "difficulty": "سهل",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 237,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "The new information about the pandemic virus is important to the public and government ......",
+      "options": [
+        "like",
+        "alike",
+        "likely",
+        "dislike"
+      ],
+      "answer": "alike",
+      "hint": "لإتمام معنى التساوي بعد شيئين متعاطفين (للجمهور والحكومة على حد سواء) في نهاية الجملة نستخدم الظرف 'alike'.",
+      "category": "Grammar & Structure",
+      "difficulty": "متوسط",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 238,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Perhaps we could....",
+      "options": [
+        "Suggest",
+        "complain",
+        "Warning"
+      ],
+      "answer": "Suggest",
+      "hint": "افتتاح الكلام بـ 'Perhaps we could...' (ربما يمكننا...) هو أسلوب مهذب ومرن لطرح اقتراح أو فكرة للنظر فيها.",
+      "category": "Language Functions & Situations",
+      "difficulty": "سهل",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 239,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "To further the importance of solar radiation ---------- long range weather forecasting, the organization appropriate over ten.",
+      "options": [
+        "as relation with",
+        "for relation on",
+        "by relation",
+        "in relation to"
+      ],
+      "answer": "in relation to",
+      "hint": "التعبير الاصطلاحي المركب القياسي بمعنى (فيما يتعلق بـ / بالنسبة إلى) يتكون من: (in + relation + to).",
+      "category": "Grammar & Structure",
+      "difficulty": "صعب",
+      "stage": 7,
+      "is_corrected": false
+    },
+    {
+      "id": 240,
+      "subject": "english",
+      "subject_name": "اللغة الإنجليزية",
+      "question": "Why don't we call for help? Yes we need it",
+      "options": [
+        "To ask information",
+        "To suggest",
+        "To answer a question",
+        "To infer"
+      ],
+      "answer": "To suggest",
+      "hint": "أداة الاستفهام الاقتراحية 'Why don't we + فعل مجرد؟' غرضها تقديم مقترح عملي لطلب المساعدة.",
+      "category": "Language Functions & Situations",
+      "difficulty": "سهل",
+      "stage": 7,
+      "is_corrected": false
     }
   ]
 };

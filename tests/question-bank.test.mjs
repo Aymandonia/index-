@@ -6,11 +6,11 @@ import { createQuestionBank } from '../src/domain/question-bank.js';
 describe('QuestionBank', () => {
   const bank = createQuestionBank(ALL_SUBJECTS);
 
-  it('indexes all 1,042 questions with collision-free composite uids', () => {
-    assert.equal(bank.getBySubject('all').length, 1042);
+  it('indexes all 1,151 questions with collision-free composite uids', () => {
+    assert.equal(bank.getBySubject('all').length, 1151);
     assert.equal(bank.getBySubject('arabic').length, 547);
     assert.equal(bank.getBySubject('computer').length, 364);
-    assert.equal(bank.getBySubject('english').length, 131);
+    assert.equal(bank.getBySubject('english').length, 240);
 
     const ar1 = bank.getByUid('arabic:1');
     const comp1 = bank.getByUid('computer:1');
