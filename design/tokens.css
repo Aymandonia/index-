@@ -1,0 +1,250 @@
+/* ==========================================================================
+   MATERIAL DESIGN 3 EXPRESSIVE — DESIGN TOKENS
+   Tonal surface roles, dynamic subject palettes, 10-step shape scale,
+   emphasized type scale, and spring-derived web motion curves.
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --md-sys-typescale-brand: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --md-sys-typescale-plain: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-scale: 1rem;
+
+  /* 10-Step M3 Expressive Corner Radius Scale */
+  --md-sys-shape-none: 0px;
+  --md-sys-shape-xs: 4px;
+  --md-sys-shape-sm: 8px;
+  --md-sys-shape-md: 12px;
+  --md-sys-shape-lg: 16px;
+  --md-sys-shape-lg-inc: 20px;
+  --md-sys-shape-xl: 28px;
+  --md-sys-shape-xl-inc: 32px;
+  --md-sys-shape-xxl: 48px;
+  --md-sys-shape-full: 9999px;
+
+  /* Motion Curves (M3 Expressive web fallbacks) */
+  --md-motion-spatial-fast: cubic-bezier(0.42, 1.67, 0.21, 0.90);
+  --md-motion-spatial-fast-duration: 350ms;
+  --md-motion-spatial-default: cubic-bezier(0.38, 1.21, 0.22, 1.00);
+  --md-motion-spatial-default-duration: 500ms;
+  --md-motion-effects-fast: cubic-bezier(0.31, 0.94, 0.34, 1.00);
+  --md-motion-effects-fast-duration: 150ms;
+  --md-motion-effects-default: cubic-bezier(0.34, 0.80, 0.34, 1.00);
+  --md-motion-effects-default-duration: 200ms;
+
+  /* Z-index Scale */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-nav: 30;
+  --z-fab: 35;
+  --z-scrim: 60;
+  --z-sheet: 70;
+  --z-snackbar: 90;
+  --z-confetti: 100;
+
+  /* Light Mode Neutral Surface Tones */
+  --md-sys-color-surface: #F7F9F8;
+  --md-sys-color-surface-dim: #D8DBD9;
+  --md-sys-color-surface-bright: #FFFFFF;
+  --md-sys-color-surface-container-lowest: #FFFFFF;
+  --md-sys-color-surface-container-low: #F1F4F2;
+  --md-sys-color-surface-container: #EBEEEC;
+  --md-sys-color-surface-container-high: #E5E9E6;
+  --md-sys-color-surface-container-highest: #DFE3E0;
+  --md-sys-color-on-surface: #181C1A;
+  --md-sys-color-on-surface-variant: #404944;
+  --md-sys-color-outline: #707973;
+  --md-sys-color-outline-variant: #BFC9C2;
+  --md-sys-color-scrim: rgba(15, 20, 18, 0.48);
+
+  /* Inverse (Snackbar) */
+  --md-sys-color-inverse-surface: #2D312F;
+  --md-sys-color-inverse-on-surface: #EFF1EF;
+  --md-sys-color-inverse-primary: #80D8AE;
+
+  /* Semantic Roles (Light) */
+  --md-sys-color-error: #B3261E;
+  --md-sys-color-on-error: #FFFFFF;
+  --md-sys-color-error-container: #F9DEDC;
+  --md-sys-color-on-error-container: #410E0B;
+
+  --md-sys-color-success: #146C2E;
+  --md-sys-color-on-success: #FFFFFF;
+  --md-sys-color-success-container: #C4EED0;
+  --md-sys-color-on-success-container: #072711;
+
+  --md-sys-color-warning: #8A5300;
+  --md-sys-color-warning-container: #FFDFB3;
+  --md-sys-color-on-warning-container: #2D1600;
+
+  /* Default Subject: Arabic (Emerald Scholarly) - Light */
+  --md-sys-color-primary: #006B48;
+  --md-sys-color-on-primary: #FFFFFF;
+  --md-sys-color-primary-container: #9CF5C9;
+  --md-sys-color-on-primary-container: #002114;
+  --md-sys-color-secondary: #4C6357;
+  --md-sys-color-on-secondary: #FFFFFF;
+  --md-sys-color-secondary-container: #CFE9D9;
+  --md-sys-color-on-secondary-container: #092016;
+  --md-sys-color-tertiary: #3C6472;
+  --md-sys-color-on-tertiary: #FFFFFF;
+  --md-sys-color-tertiary-container: #C0E9FA;
+  --md-sys-color-on-tertiary-container: #001F28;
+
+  /* Elevation (Light subtle tonal shadows only for Elevated Card / FAB) */
+  --md-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.08), 0 1px 3px 1px rgba(0, 0, 0, 0.04);
+  --md-elevation-2: 0 2px 6px 2px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.10);
+  --md-elevation-3: 0 6px 16px 2px rgba(0, 0, 0, 0.10), 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* ==========================================================================
+   DARK THEME (Material You Nocturnal Surfaces)
+   ========================================================================== */
+[data-theme="dark"] {
+  --md-sys-color-surface: #111413;
+  --md-sys-color-surface-dim: #111413;
+  --md-sys-color-surface-bright: #363A38;
+  --md-sys-color-surface-container-lowest: #0B0F0D;
+  --md-sys-color-surface-container-low: #191D1B;
+  --md-sys-color-surface-container: #1D211F;
+  --md-sys-color-surface-container-high: #272B29;
+  --md-sys-color-surface-container-highest: #323634;
+  --md-sys-color-on-surface: #E1E3E0;
+  --md-sys-color-on-surface-variant: #BFC9C2;
+  --md-sys-color-outline: #89938D;
+  --md-sys-color-outline-variant: #3F4943;
+  --md-sys-color-scrim: rgba(0, 0, 0, 0.62);
+
+  --md-sys-color-inverse-surface: #E1E3E0;
+  --md-sys-color-inverse-on-surface: #2D312F;
+  --md-sys-color-inverse-primary: #006B48;
+
+  --md-sys-color-error: #F2B8B5;
+  --md-sys-color-on-error: #601410;
+  --md-sys-color-error-container: #8C1D18;
+  --md-sys-color-on-error-container: #F9DEDC;
+
+  --md-sys-color-success: #6DD58C;
+  --md-sys-color-on-success: #072711;
+  --md-sys-color-success-container: #0F5223;
+  --md-sys-color-on-success-container: #C4EED0;
+
+  --md-sys-color-warning: #FFB74D;
+  --md-sys-color-warning-container: #5C3600;
+  --md-sys-color-on-warning-container: #FFDFB3;
+
+  /* Arabic Dark */
+  --md-sys-color-primary: #80D8AE;
+  --md-sys-color-on-primary: #003824;
+  --md-sys-color-primary-container: #005136;
+  --md-sys-color-on-primary-container: #9CF5C9;
+  --md-sys-color-secondary: #B3CCBE;
+  --md-sys-color-on-secondary: #1F352B;
+  --md-sys-color-secondary-container: #354B40;
+  --md-sys-color-on-secondary-container: #CFE9D9;
+  --md-sys-color-tertiary: #A4CDDE;
+  --md-sys-color-on-tertiary: #063543;
+  --md-sys-color-tertiary-container: #234C5A;
+  --md-sys-color-on-tertiary-container: #C0E9FA;
+
+  --md-elevation-1: 0 1px 3px rgba(0, 0, 0, 0.36);
+  --md-elevation-2: 0 3px 10px rgba(0, 0, 0, 0.44);
+  --md-elevation-3: 0 8px 24px rgba(0, 0, 0, 0.56);
+}
+
+/* ==========================================================================
+   DYNAMIC SUBJECT COLOR PALETTES
+   ========================================================================== */
+
+/* Computer (Sapphire Tech) */
+body[data-subject="computer"] {
+  --md-sys-color-primary: #1B5EBD;
+  --md-sys-color-on-primary: #FFFFFF;
+  --md-sys-color-primary-container: #D8E2FF;
+  --md-sys-color-on-primary-container: #001A41;
+  --md-sys-color-secondary: #565E71;
+  --md-sys-color-on-secondary: #FFFFFF;
+  --md-sys-color-secondary-container: #DAE2F9;
+  --md-sys-color-on-secondary-container: #131B2C;
+  --md-sys-color-tertiary: #705574;
+  --md-sys-color-on-tertiary: #FFFFFF;
+  --md-sys-color-tertiary-container: #FAD8FD;
+  --md-sys-color-on-tertiary-container: #28132E;
+}
+
+[data-theme="dark"] body[data-subject="computer"] {
+  --md-sys-color-primary: #AEC6FF;
+  --md-sys-color-on-primary: #002E69;
+  --md-sys-color-primary-container: #004494;
+  --md-sys-color-on-primary-container: #D8E2FF;
+  --md-sys-color-secondary: #BEC6DC;
+  --md-sys-color-on-secondary: #283041;
+  --md-sys-color-secondary-container: #3E4759;
+  --md-sys-color-on-secondary-container: #DAE2F9;
+  --md-sys-color-tertiary: #DDBCE0;
+  --md-sys-color-on-tertiary: #3F2844;
+  --md-sys-color-tertiary-container: #573E5C;
+  --md-sys-color-on-tertiary-container: #FAD8FD;
+}
+
+/* English (Deep Indigo / Editorial Violet) */
+body[data-subject="english"] {
+  --md-sys-color-primary: #6750A4;
+  --md-sys-color-on-primary: #FFFFFF;
+  --md-sys-color-primary-container: #EADDFF;
+  --md-sys-color-on-primary-container: #21005D;
+  --md-sys-color-secondary: #625B71;
+  --md-sys-color-on-secondary: #FFFFFF;
+  --md-sys-color-secondary-container: #E8DEF8;
+  --md-sys-color-on-secondary-container: #1D192B;
+  --md-sys-color-tertiary: #7D5260;
+  --md-sys-color-on-tertiary: #FFFFFF;
+  --md-sys-color-tertiary-container: #FFD8E4;
+  --md-sys-color-on-tertiary-container: #31111D;
+}
+
+[data-theme="dark"] body[data-subject="english"] {
+  --md-sys-color-primary: #D0BCFF;
+  --md-sys-color-on-primary: #381E72;
+  --md-sys-color-primary-container: #4F378B;
+  --md-sys-color-on-primary-container: #EADDFF;
+  --md-sys-color-secondary: #CCC2DC;
+  --md-sys-color-on-secondary: #332D41;
+  --md-sys-color-secondary-container: #4A4458;
+  --md-sys-color-on-secondary-container: #E8DEF8;
+  --md-sys-color-tertiary: #EFB8C8;
+  --md-sys-color-on-tertiary: #492532;
+  --md-sys-color-tertiary-container: #633B48;
+  --md-sys-color-on-tertiary-container: #FFD8E4;
+}
+
+/* All / Comprehensive (Warm Amber) */
+body[data-subject="all"] {
+  --md-sys-color-primary: #8B5000;
+  --md-sys-color-on-primary: #FFFFFF;
+  --md-sys-color-primary-container: #FFDCBE;
+  --md-sys-color-on-primary-container: #2C1600;
+  --md-sys-color-secondary: #725A42;
+  --md-sys-color-on-secondary: #FFFFFF;
+  --md-sys-color-secondary-container: #FEDDBE;
+  --md-sys-color-on-secondary-container: #291806;
+  --md-sys-color-tertiary: #56633B;
+  --md-sys-color-on-tertiary: #FFFFFF;
+  --md-sys-color-tertiary-container: #D9E8B7;
+  --md-sys-color-on-tertiary-container: #141E02;
+}
+
+[data-theme="dark"] body[data-subject="all"] {
+  --md-sys-color-primary: #FFB870;
+  --md-sys-color-on-primary: #4A2800;
+  --md-sys-color-primary-container: #693C00;
+  --md-sys-color-on-primary-container: #FFDCBE;
+  --md-sys-color-secondary: #E0C1A3;
+  --md-sys-color-on-secondary: #402C18;
+  --md-sys-color-secondary-container: #58422C;
+  --md-sys-color-on-secondary-container: #FEDDBE;
+  --md-sys-color-tertiary: #BDCC9D;
+  --md-sys-color-on-tertiary: #283412;
+  --md-sys-color-tertiary-container: #3E4B26;
+  --md-sys-color-on-tertiary-container: #D9E8B7;
+}
