@@ -2,19 +2,22 @@ import { ALL_SUBJECTS } from './data/questions.js';
 import { createQuestionBank } from './domain/question-bank.js';
 import { createQuizSession, shuffleArray } from './domain/quiz-session.js';
 import { createAppStorage } from './domain/storage.js';
-import { Icons } from './ui/icons.js';
+import { Icons, icon, hydrateIcons } from './ui/icons.js';
+import { renderShapeAvatar, renderWavyProgressSvg } from './ui/shapes.js';
 
 const SUBJECT_META = {
   arabic: {
     name: 'اللغة العربية',
     avatar: 'ض',
+    shape: 'cookie9',
     title: 'اللغة العربية: مراحل متدرجة',
-    desc: 'مراحل تراكمية متدرجة الصعوبة مع شروحات علمية فورية لتثبيت القواعد.',
+    desc: 'مراحل تراكمية متدرجة الصعوبة مع تلميحات عربية ذكية لتثبيت القواعد.',
     badge: 'منهاج العربية المعتمد',
   },
   computer: {
     name: 'الحاسوب والـ IT',
     avatar: 'IT',
+    shape: 'gem',
     title: 'الحاسوب وتكنولوجيا المعلومات',
     desc: 'بنك أسئلة شامل للأنظمة والشبكات والبرمجة وأساسيات الحاسوب.',
     badge: 'منهاج الحاسوب المعتمد',
@@ -22,6 +25,7 @@ const SUBJECT_META = {
   english: {
     name: 'اللغة الإنجليزية',
     avatar: 'En',
+    shape: 'clover4',
     title: 'اللغة الإنجليزية: القواعد والمفردات',
     desc: 'تدريبات متدرجة في التراكيب اللغوية والمفردات والمواقف التواصلية.',
     badge: 'منهاج الإنجليزية المعتمد',
@@ -29,6 +33,7 @@ const SUBJECT_META = {
   all: {
     name: 'الامتحان الشامل المدمج',
     avatar: 'ش',
+    shape: 'sunny',
     title: 'المنظومة الشاملة الموحدة',
     desc: 'اختبارات مدمجة تجمع اللغة العربية والحاسوب واللغة الإنجليزية في مسار واحد.',
     badge: 'المسار الشامل المدمج',
@@ -69,7 +74,6 @@ let confirmResolver = null;
 let lastBackTimestamp = 0;
 let ignoreNextPopstate = false;
 
-// View filter state
 let mistakesFilter = 'all';
 let bookmarksFilter = 'all';
 let gridFilter = 'all';
@@ -156,7 +160,7 @@ function showConfirm({ title, message, okLabel = 'تأكيد', danger = false })
     document.getElementById('confirm-desc').textContent = message;
     const okBtn = document.getElementById('confirm-ok-btn');
     okBtn.textContent = okLabel;
-    okBtn.className = danger ? 'm3-btn m3-btn-danger' : 'm3-btn m3-btn-filled';
+    okBtn.className = danger ? 'ex-press ex-btn v-filled t-error' : 'ex-press ex-btn v-filled t-ink';
     openModal('confirm-modal');
   });
 }
@@ -174,7 +178,6 @@ function openModal(id) {
   const el = document.getElementById(id);
   if (!el) return;
   el.classList.add('active');
-  document.getElementById('mobile-exam-fab').hidden = true;
   try {
     history.pushState({ modal: id, parentView: getActiveViewName() }, '', `#modal-${id}`);
   } catch {
@@ -185,7 +188,6 @@ function openModal(id) {
 function closeModal(id, syncHistory = true) {
   const el = document.getElementById(id);
   if (el) el.classList.remove('active');
-  updateFabVisibility();
   if (syncHistory && window.location.hash === `#modal-${id}`) {
     try {
       ignoreNextPopstate = true;
@@ -206,7 +208,7 @@ function launchConfetti() {
   const ctx = canvas.getContext('2d');
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
-  const colors = ['#006B48', '#80D8AE', '#1B5EBD', '#6750A4', '#FFB870'];
+  const colors = ['#146b48', '#84d9ae', '#1b5ebd', '#6750a4', '#fc9500'];
   const pieces = Array.from({ length: 80 }, () => ({
     x: Math.random() * canvas.width,
     y: Math.random() * canvas.height - canvas.height,
@@ -241,34 +243,34 @@ function applyTheme() {
   document.documentElement.setAttribute('data-theme', prefs.theme);
   const meta = document.getElementById('meta-theme-color');
   if (meta) {
-    meta.setAttribute('content', prefs.theme === 'dark' ? '#111413' : '#F7F9F8');
+    meta.setAttribute('content', prefs.theme === 'dark' ? '#181311' : '#fbf6ee');
   }
   const btn = document.getElementById('theme-btn');
   if (btn) btn.innerHTML = prefs.theme === 'dark' ? Icons.sun : Icons.moon;
-}
-
-function applySoundIcon() {
-  const btn = document.getElementById('sound-btn');
-  if (btn) btn.innerHTML = prefs.sound ? Icons.soundOn : Icons.soundOff;
-}
-
-function applyFontScale() {
-  document.documentElement.style.setProperty('--font-scale', String(prefs.fontScale));
 }
 
 function applySubjectTheme() {
   const sub = prefs.subject;
   document.body.setAttribute('data-subject', sub);
 
-  document.querySelectorAll('.m3-segment-btn').forEach((btn) => {
+  document.querySelectorAll('.ex-subject-bar-wrap .ex-seg').forEach((btn) => {
     const active = btn.dataset.subject === sub;
-    btn.classList.toggle('active', active);
+    btn.classList.toggle('is-selected', active);
     btn.setAttribute('aria-selected', String(active));
   });
 
   const meta = SUBJECT_META[sub] || SUBJECT_META.arabic;
-  document.getElementById('brand-avatar').textContent = meta.avatar;
-  document.getElementById('hero-pill-badge').textContent = meta.badge;
+  const avatarSlot = document.getElementById('brand-avatar-slot');
+  if (avatarSlot) {
+    avatarSlot.innerHTML = renderShapeAvatar({
+      shape: meta.shape,
+      size: 42,
+      tone: 'primary',
+      text: meta.avatar,
+    });
+  }
+  const pillSpan = document.querySelector('#hero-pill-badge span:last-child');
+  if (pillSpan) pillSpan.textContent = meta.badge;
   document.getElementById('hero-banner-title').textContent = meta.title;
   document.getElementById('hero-banner-desc').textContent = meta.desc;
 }
@@ -289,14 +291,6 @@ function updateNavBadges() {
   });
 }
 
-function updateFabVisibility() {
-  const fab = document.getElementById('mobile-exam-fab');
-  if (!fab) return;
-  const view = getActiveViewName();
-  const hasModal = Boolean(document.querySelector('.m3-sheet-backdrop.active'));
-  fab.hidden = hasModal || view === 'quiz' || view === 'search';
-}
-
 /* ==========================================================================
    NAVIGATION & ROUTING
    ========================================================================== */
@@ -314,8 +308,11 @@ function showView(viewName, pushHistory = true) {
 
   document.body.classList.toggle('is-quiz-mode', resolved === 'quiz');
 
-  document.querySelectorAll('[data-nav]').forEach((item) => {
-    item.classList.toggle('active', item.dataset.nav === resolved);
+  document.querySelectorAll('.ex-navitem[data-nav]').forEach((item) => {
+    const active = item.dataset.nav === resolved;
+    item.classList.toggle('is-active', active);
+    if (active) item.setAttribute('aria-current', 'page');
+    else item.removeAttribute('aria-current');
   });
 
   if (resolved === 'stages') {
@@ -331,8 +328,6 @@ function showView(viewName, pushHistory = true) {
     renderSearchView();
     setTimeout(() => document.getElementById('search-input')?.focus(), 80);
   }
-
-  updateFabVisibility();
 
   if (pushHistory) {
     const currentHash = window.location.hash.replace('#', '');
@@ -380,6 +375,7 @@ function renderStagesList() {
   prefs = storage.load();
   const stages = bank.getStages(prefs.subject);
   const totalQuestions = bank.getBySubject(prefs.subject).length;
+  const meta = SUBJECT_META[prefs.subject] || SUBJECT_META.arabic;
 
   let completedCount = 0;
   let html = '';
@@ -390,23 +386,34 @@ function renderStagesList() {
     if (scoreData.completed) completedCount += 1;
 
     html += `
-      <button class="m3-stage-card" data-start-stage="${st.stage}">
-        <div class="m3-stage-head">
-          <span class="m3-stage-chip">المرحلة ${st.stage}</span>
-          <span class="m3-stars-row" aria-label="${scoreData.stars || 0} من 3 نجوم">${renderStarsHtml(scoreData.stars || 0)}</span>
+      <button class="ex-press ex-stage-card" data-start-stage="${st.stage}">
+        <div class="ex-stage-head">
+          <div style="display:flex;align-items:center;gap:10px;">
+            ${renderShapeAvatar({ shape: meta.shape, size: 42, tone: scoreData.completed ? 'primary' : 'primary-container', text: String(st.stage) })}
+            <div>
+              <div class="title-medium">المرحلة ${st.stage}</div>
+              <div class="body-medium" style="font-size:0.8rem;color:var(--on-surface-variant);">${st.count} سؤالاً</div>
+            </div>
+          </div>
+          <span class="ex-stars-row" aria-label="${scoreData.stars || 0} من 3 نجوم">${renderStarsHtml(scoreData.stars || 0)}</span>
         </div>
-        <div>
-          <div class="m3-card-title">المرحلة ${st.stage} (${st.count} سؤالاً)</div>
-          <div class="m3-card-sub">سهل: ${st.difficulties.easy} · متوسط: ${st.difficulties.medium} · صعب: ${st.difficulties.hard}</div>
+
+        <div class="body-medium" style="font-size:0.82rem;color:var(--on-surface-variant);">
+          سهل: ${st.difficulties.easy} · متوسط: ${st.difficulties.medium} · صعب: ${st.difficulties.hard}
         </div>
-        <div class="m3-stage-footer">
-          <span class="m3-tag ${scoreData.completed ? 'easy' : ''}">
+
+        <div class="ex-stage-footer">
+          <span class="ex-badge ${scoreData.completed ? 't-positive' : 't-secondary'}">
             ${scoreData.completed ? `أعلى نتيجة: ${scoreData.score}%` : 'جاهزة للتدريب'}
           </span>
-          <span style="font-size:0.82rem;font-weight:700;color:var(--md-sys-color-primary);">ابدأ الآن</span>
+          <span style="font-size:0.84rem;font-weight:700;color:var(--primary);display:inline-flex;align-items:center;gap:2px;">
+            <span>ابدأ الآن</span>
+            ${icon('arrow_forward', { directional: true, cls: 'sm' })}
+          </span>
         </div>
-        <div class="m3-linear-track" aria-hidden="true">
-          <div class="m3-linear-fill" style="width:${scoreData.score || 0}%;"></div>
+
+        <div class="ex-linear-track" aria-hidden="true">
+          <div class="ex-linear-fill" style="width:${scoreData.score || 0}%;"></div>
         </div>
       </button>
     `;
@@ -416,29 +423,35 @@ function renderStagesList() {
   document.getElementById('hero-stat-questions').textContent = String(totalQuestions);
   const masteryPct = stages.length ? Math.round((completedCount / stages.length) * 100) : 0;
   document.getElementById('hero-stat-mastery').textContent = `${masteryPct}%`;
-  document.getElementById('hero-streak-badge').innerHTML =
-    `${Icons.flame} <span>سلسلة ${prefs.streak?.count || 0} يوم</span>`;
+  const streakSpan = document.querySelector('#hero-streak-badge span:last-child');
+  if (streakSpan) streakSpan.textContent = `سلسلة ${prefs.streak?.count || 0} يوم`;
 }
 
 function renderTopicsList() {
   const topics = bank.getTopics(prefs.subject);
+  const shapes = ['flower5', 'clover4', 'cookie6', 'pebble'];
   let html = '';
-  for (const t of topics) {
+  topics.forEach((t, idx) => {
+    const shape = shapes[idx % shapes.length];
     html += `
-      <button class="m3-stage-card" data-start-topic="${escapeHtml(t.name)}">
-        <div class="m3-stage-head">
-          <span class="m3-stage-chip">${t.count} سؤالاً</span>
+      <button class="ex-press ex-stage-card" data-start-topic="${escapeHtml(t.name)}">
+        <div class="ex-stage-head">
+          ${renderShapeAvatar({ shape, size: 42, tone: 'tertiary-container', icon: 'category' })}
+          <span class="ex-badge t-secondary tnum">${t.count} سؤالاً</span>
         </div>
         <div>
-          <div class="m3-card-title">${escapeHtml(t.name)}</div>
-          <div class="m3-card-sub">تدريب تخصصي مركّز على كافة أسئلة هذا المحور</div>
+          <div class="title-medium">${escapeHtml(t.name)}</div>
+          <div class="body-medium" style="font-size:0.84rem;color:var(--on-surface-variant);">تدريب تخصصي مركّز على كافة أسئلة هذا المحور</div>
         </div>
-        <div class="m3-stage-footer">
-          <span style="font-size:0.84rem;font-weight:700;color:var(--md-sys-color-primary);">بدء التدريب</span>
+        <div class="ex-stage-footer">
+          <span style="font-size:0.84rem;font-weight:700;color:var(--primary);display:inline-flex;align-items:center;gap:2px;">
+            <span>بدء التدريب</span>
+            ${icon('arrow_forward', { directional: true, cls: 'sm' })}
+          </span>
         </div>
       </button>
     `;
-  }
+  });
   document.getElementById('topics-container').innerHTML = html;
 }
 
@@ -600,9 +613,10 @@ function renderCurrentQuestion() {
   prefs = storage.load();
   const total = st.questions.length;
   const answeredCount = Object.keys(st.answers).length;
-  const progressPct = Math.round(((st.currentIndex + 1) / total) * 100);
+  const fraction = (st.currentIndex + 1) / total;
+  const progressPct = Math.round(fraction * 100);
 
-  document.getElementById('quiz-progress-fill').style.width = `${progressPct}%`;
+  document.getElementById('quiz-wavy-svg').innerHTML = renderWavyProgressSvg(fraction);
   document.getElementById('quiz-progress-bar').setAttribute('aria-valuenow', String(progressPct));
 
   const live = session.getLiveStats();
@@ -611,18 +625,23 @@ function renderCurrentQuestion() {
     ? `${live.liveScore} / 100`
     : `${answeredCount} / ${total}`;
 
-  // Toolbar bookmark & flag states
+  // Floating toolbar states
   const bmBtn = document.getElementById('bookmark-current-btn');
   const isBookmarked = prefs.bookmarks.includes(q.uid);
-  bmBtn.innerHTML = isBookmarked ? Icons.bookmarkFilled : Icons.bookmarkOutline;
-  bmBtn.classList.toggle('tonal', isBookmarked);
+  bmBtn.classList.toggle('is-selected', isBookmarked);
+  bmBtn.setAttribute('aria-pressed', String(isBookmarked));
 
   const flagBtn = document.getElementById('flag-current-btn');
   const isFlagged = st.flagged.includes(q.uid);
-  flagBtn.innerHTML = isFlagged ? Icons.flagFilled : Icons.flagOutline;
-  flagBtn.classList.toggle('tonal', isFlagged);
+  flagBtn.classList.toggle('is-selected', isFlagged);
+  flagBtn.setAttribute('aria-pressed', String(isFlagged));
 
-  // Card direction (LTR for English/Computer questions, keeping header RTL)
+  const hintVisible = st.hintsRevealed.includes(q.uid);
+  const hintBtn = document.getElementById('hint-btn');
+  hintBtn.classList.toggle('is-selected', hintVisible);
+  hintBtn.setAttribute('aria-pressed', String(hintVisible));
+
+  // Card direction (LTR for English/Computer questions)
   const card = document.getElementById('main-question-card');
   card.classList.toggle('en-layout', Boolean(q.isLtr));
 
@@ -631,11 +650,11 @@ function renderCurrentQuestion() {
 
   const diffEl = document.getElementById('q-difficulty');
   diffEl.textContent = q.difficulty;
-  diffEl.className = `m3-tag ${q.difficulty === 'سهل' ? 'easy' : q.difficulty === 'صعب' ? 'hard' : 'medium'}`;
+  diffEl.className = `ex-badge ${q.difficulty === 'سهل' ? 't-positive' : q.difficulty === 'صعب' ? 't-error' : 't-warning'}`;
 
   const extraBadges = document.getElementById('q-extra-badges');
   extraBadges.innerHTML = q.is_corrected
-    ? `<span class="m3-tag easy">سؤال موثق</span>`
+    ? `<span class="ex-badge t-positive"><span class="dot"></span><span>سؤال موثق</span></span>`
     : '';
 
   document.getElementById('q-text').textContent = q.question;
@@ -647,7 +666,7 @@ function renderCurrentQuestion() {
 
   let optsHtml = '';
   q.displayOptions.forEach((opt, idx) => {
-    let cls = 'm3-option-btn';
+    let cls = 'ex-press ex-option-btn';
     let statusIcon = '';
 
     if (locked) cls += ' disabled';
@@ -666,45 +685,39 @@ function renderCurrentQuestion() {
 
     optsHtml += `
       <button class="${cls}" role="radio" aria-checked="${existing?.selectedOption === opt ? 'true' : 'false'}" data-opt-index="${idx}">
-        <span class="m3-option-letter">${letters[idx] || '•'}</span>
-        <span class="m3-option-text">${escapeHtml(opt)}</span>
-        <span class="m3-option-status-icon">${statusIcon}</span>
+        <span class="ex-option-letter">${letters[idx] || '•'}</span>
+        <span class="ex-option-text">${escapeHtml(opt)}</span>
+        <span class="ex-option-status-icon">${statusIcon}</span>
       </button>
     `;
   });
 
   const optsContainer = document.getElementById('q-options');
   optsContainer.innerHTML = optsHtml;
-  optsContainer.querySelectorAll('.m3-option-btn').forEach((btn) => {
+  optsContainer.querySelectorAll('.ex-option-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const idx = Number(btn.dataset.optIndex);
       handleOptionSelect(q.displayOptions[idx]);
     });
   });
 
-  // Hint & Explanation callouts
+  // Hint callout (Arabic, useful, no scientific explanation callout)
   const hintCard = document.getElementById('q-hint-card');
-  const hintVisible = st.hintsRevealed.includes(q.uid);
   hintCard.hidden = !hintVisible;
   if (hintVisible) {
     document.getElementById('q-hint-icon').innerHTML = Icons.bulb;
     document.getElementById('q-hint-text').textContent = q.hint;
   }
 
-  const expCard = document.getElementById('q-explanation-card');
-  const showExplanation = Boolean(revealOutcome && q.explanation);
-  expCard.hidden = !showExplanation;
-  if (showExplanation) {
-    document.getElementById('q-explanation-icon').innerHTML = Icons.bookOpen;
-    document.getElementById('q-explanation-text').textContent = q.explanation;
-  }
-
   document.getElementById('prev-btn').disabled = st.currentIndex === 0;
-  const nextBtn = document.getElementById('next-btn');
+  const nextLabel = document.getElementById('next-btn-label');
+  const nextIconWrap = document.getElementById('next-btn-icon');
   if (st.currentIndex === total - 1) {
-    nextBtn.textContent = st.finished ? 'عرض النتيجة' : 'إنهاء وعرض النتيجة';
+    nextLabel.textContent = st.finished ? 'النتيجة' : 'إنهاء';
+    if (nextIconWrap) nextIconWrap.innerHTML = icon('check');
   } else {
-    nextBtn.textContent = 'السؤال التالي';
+    nextLabel.textContent = 'التالي';
+    if (nextIconWrap) nextIconWrap.innerHTML = icon('arrow_forward');
   }
 }
 
@@ -742,7 +755,6 @@ function completeSession() {
   const st = session.getState();
   const result = session.finish();
 
-  // Record mistakes/mastery for deferred exam mode too
   for (const q of st.questions) {
     const rec = st.answers[q.uid];
     if (!rec) continue;
@@ -812,7 +824,7 @@ function renderGridModal() {
 
   chipsEl.innerHTML = filters
     .map(
-      (f) => `<button class="m3-chip ${gridFilter === f.id ? 'selected' : ''}" data-grid-filter="${f.id}">${f.label}</button>`,
+      (f) => `<button class="ex-press ex-seg ${gridFilter === f.id ? 'is-selected' : ''}" role="radio" aria-checked="${gridFilter === f.id}" data-grid-filter="${f.id}">${f.label}</button>`,
     )
     .join('');
 
@@ -832,7 +844,7 @@ function renderGridModal() {
     if (gridFilter === 'flagged' && !isFlagged) return;
     if (gridFilter === 'wrong' && (!ans || ans.isCorrect)) return;
 
-    let cls = 'm3-q-grid-btn tabular-nums';
+    let cls = 'ex-press ex-q-grid-btn tnum';
     if (idx === st.currentIndex) cls += ' current';
     if (isFlagged) cls += ' flagged';
     if (ans) {
@@ -845,7 +857,7 @@ function renderGridModal() {
     html += `<button class="${cls}" data-jump-idx="${idx}">${idx + 1}</button>`;
   });
 
-  gridEl.innerHTML = html || `<p style="grid-column:1/-1;text-align:center;color:var(--md-sys-color-on-surface-variant);">لا توجد أسئلة مطابقة لهذا التصنيف</p>`;
+  gridEl.innerHTML = html || `<p style="grid-column:1/-1;text-align:center;color:var(--on-surface-variant);">لا توجد أسئلة مطابقة لهذا التصنيف</p>`;
   gridEl.querySelectorAll('[data-jump-idx]').forEach((btn) => {
     btn.addEventListener('click', () => {
       session.jumpTo(Number(btn.dataset.jumpIdx));
@@ -875,7 +887,7 @@ function renderSavedList(type) {
 
   chipsContainer.innerHTML = filterOptions
     .map(
-      (f) => `<button class="m3-chip ${activeFilter === f.id ? 'selected' : ''}" data-saved-filter="${f.id}">${f.label}</button>`,
+      (f) => `<button class="ex-press ex-seg ${activeFilter === f.id ? 'is-selected' : ''}" role="radio" aria-checked="${activeFilter === f.id}" data-saved-filter="${f.id}">${f.label}</button>`,
     )
     .join('');
 
@@ -892,11 +904,11 @@ function renderSavedList(type) {
 
   if (allItems.length === 0) {
     listContainer.innerHTML = `
-      <div class="m3-empty-state" style="grid-column:1/-1;">
-        <div class="m3-empty-icon">${isMistakes ? Icons.checkCircle : Icons.bookmarkOutline}</div>
-        <h3 class="m3-card-title">${isMistakes ? 'سجل الأخطاء نظيف تماماً' : 'لا توجد أسئلة مفضلة بعد'}</h3>
-        <p class="m3-card-sub">${isMistakes ? 'أي سؤال تخطئ فيه أثناء التدريب سيُحفظ هنا تلقائياً لمراجعته.' : 'اضغط على أيقونة الحفظ أثناء الاختبار لإضافة الأسئلة المهمة هنا.'}</p>
-        <button class="m3-btn m3-btn-tonal" data-nav-jump="stages">الانتقال إلى المراحل</button>
+      <div class="ex-empty-state" style="grid-column:1/-1;">
+        ${renderShapeAvatar({ shape: 'clover4', size: 56, tone: 'secondary-container', icon: isMistakes ? 'check_circle' : 'bookmark' })}
+        <h3 class="title-large">${isMistakes ? 'سجل الأخطاء نظيف تماماً' : 'لا توجد أسئلة مفضلة بعد'}</h3>
+        <p class="body-medium" style="color:var(--on-surface-variant);">${isMistakes ? 'أي سؤال تخطئ فيه أثناء التدريب سيُحفظ هنا تلقائياً لمراجعته.' : 'اضغط على أيقونة الحفظ أثناء الاختبار لإضافة الأسئلة المهمة هنا.'}</p>
+        <button class="ex-press ex-btn v-tonal" data-nav-jump="stages">الانتقال إلى المراحل</button>
       </div>
     `;
     listContainer.querySelector('[data-nav-jump]')?.addEventListener('click', () => showView('stages'));
@@ -905,9 +917,9 @@ function renderSavedList(type) {
 
   if (items.length === 0) {
     listContainer.innerHTML = `
-      <div class="m3-empty-state" style="grid-column:1/-1;">
-        <h3 class="m3-card-title">لا توجد عناصر في هذه المادة</h3>
-        <button class="m3-btn m3-btn-tonal" data-reset-filter="true">عرض جميع المواد</button>
+      <div class="ex-empty-state" style="grid-column:1/-1;">
+        <h3 class="title-large">لا توجد عناصر في هذه المادة</h3>
+        <button class="ex-press ex-btn v-tonal" data-reset-filter="true">عرض جميع المواد</button>
       </div>
     `;
     listContainer.querySelector('[data-reset-filter]')?.addEventListener('click', () => {
@@ -921,17 +933,16 @@ function renderSavedList(type) {
   listContainer.innerHTML = items
     .map(
       (q) => `
-      <article class="m3-item-card" ${q.isLtr ? 'dir="ltr" style="text-align:left;"' : ''}>
-        <div class="m3-stage-head" dir="rtl">
+      <article class="ex-item-card" ${q.isLtr ? 'dir="ltr" style="text-align:left;"' : ''}>
+        <div class="ex-stage-head" dir="rtl">
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <span class="m3-stage-chip">${escapeHtml(q.subject_name || q.subject)}</span>
-            <span class="m3-tag">سؤال #${q.id}</span>
+            <span class="ex-badge t-primary">${escapeHtml(q.subject_name || q.subject)}</span>
+            <span class="ex-badge is-mono tnum">#${q.id}</span>
           </div>
-          <button class="m3-icon-btn" data-remove-uid="${escapeHtml(q.uid)}" title="إزالة" aria-label="إزالة السؤال">${Icons.trash}</button>
+          <button class="ex-press ex-iconbtn size-sm" data-remove-uid="${escapeHtml(q.uid)}" title="إزالة" aria-label="إزالة السؤال">${Icons.trash}</button>
         </div>
         <div style="font-weight:700;font-size:0.98rem;">${escapeHtml(q.question)}</div>
-        <div style="color:var(--md-sys-color-success);font-weight:700;font-size:0.9rem;">الإجابة: ${escapeHtml(q.answer)}</div>
-        ${q.explanation ? `<div style="font-size:0.84rem;color:var(--md-sys-color-on-surface-variant);">${escapeHtml(q.explanation)}</div>` : ''}
+        <div style="color:var(--positive);font-weight:700;font-size:0.9rem;">الإجابة: ${escapeHtml(q.answer)}</div>
       </article>
     `,
     )
@@ -982,7 +993,7 @@ function renderSearchView() {
   ];
   const subRow = document.getElementById('search-subject-chips');
   subRow.innerHTML = subjectChips
-    .map((c) => `<button class="m3-chip ${searchState.subject === c.id ? 'selected' : ''}" data-s-sub="${c.id}">${c.label}</button>`)
+    .map((c) => `<button class="ex-press ex-seg ${searchState.subject === c.id ? 'is-selected' : ''}" role="radio" aria-checked="${searchState.subject === c.id}" data-s-sub="${c.id}">${c.label}</button>`)
     .join('');
   subRow.querySelectorAll('[data-s-sub]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -1000,7 +1011,7 @@ function renderSearchView() {
   ];
   const diffRow = document.getElementById('search-diff-chips');
   diffRow.innerHTML = diffChips
-    .map((c) => `<button class="m3-chip ${searchState.difficulty === c.id ? 'selected' : ''}" data-s-diff="${c.id}">${c.label}</button>`)
+    .map((c) => `<button class="ex-press ex-seg ${searchState.difficulty === c.id ? 'is-selected' : ''}" role="radio" aria-checked="${searchState.difficulty === c.id}" data-s-diff="${c.id}">${c.label}</button>`)
     .join('');
   diffRow.querySelectorAll('[data-s-diff]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -1020,9 +1031,10 @@ function renderSearchView() {
     practiceBtn.hidden = true;
     loadMoreBtn.hidden = true;
     container.innerHTML = `
-      <div class="m3-empty-state" style="grid-column:1/-1;">
-        <h3 class="m3-card-title">ابحث في أكثر من 1,042 سؤالاً</h3>
-        <p class="m3-card-sub">اكتب كلمة مفتاحية (حرفين فأكثر) أو اختر تصفية حسب المادة والمستوى.</p>
+      <div class="ex-empty-state" style="grid-column:1/-1;">
+        ${renderShapeAvatar({ shape: 'sunny', size: 56, tone: 'primary-container', icon: 'search' })}
+        <h3 class="title-large">ابحث في أكثر من 1,042 سؤالاً</h3>
+        <p class="body-medium" style="color:var(--on-surface-variant);">اكتب كلمة مفتاحية (حرفين فأكثر) أو اختر تصفية حسب المادة والمستوى.</p>
       </div>
     `;
     return;
@@ -1044,10 +1056,10 @@ function renderSearchView() {
 
   if (res.total === 0) {
     container.innerHTML = `
-      <div class="m3-empty-state" style="grid-column:1/-1;">
-        <h3 class="m3-card-title">لا توجد نتائج مطابقة</h3>
-        <p class="m3-card-sub">جرّب كلمات أبسط أو قم بتغيير مرشحات المادة والصعوبة.</p>
-        <button class="m3-btn m3-btn-tonal" id="reset-search-filters">إعادة ضبط البحث</button>
+      <div class="ex-empty-state" style="grid-column:1/-1;">
+        <h3 class="title-large">لا توجد نتائج مطابقة</h3>
+        <p class="body-medium" style="color:var(--on-surface-variant);">جرّب كلمات أبسط أو قم بتغيير مرشحات المادة والصعوبة.</p>
+        <button class="ex-press ex-btn v-tonal" id="reset-search-filters">إعادة ضبط البحث</button>
       </div>
     `;
     document.getElementById('reset-search-filters')?.addEventListener('click', () => {
@@ -1060,14 +1072,13 @@ function renderSearchView() {
   container.innerHTML = res.items
     .map(
       (q) => `
-      <article class="m3-item-card" ${q.isLtr ? 'dir="ltr" style="text-align:left;"' : ''}>
-        <div class="m3-stage-head" dir="rtl">
-          <span class="m3-stage-chip">${escapeHtml(q.subject_name || q.category)}</span>
-          <span class="m3-tag">#${q.id} · ${escapeHtml(q.difficulty)}</span>
+      <article class="ex-item-card" ${q.isLtr ? 'dir="ltr" style="text-align:left;"' : ''}>
+        <div class="ex-stage-head" dir="rtl">
+          <span class="ex-badge t-primary">${escapeHtml(q.subject_name || q.category)}</span>
+          <span class="ex-badge is-mono tnum">#${q.id} · ${escapeHtml(q.difficulty)}</span>
         </div>
         <div style="font-weight:700;font-size:0.96rem;">${highlightMatch(q.question, searchState.query)}</div>
-        <div style="color:var(--md-sys-color-success);font-weight:700;font-size:0.88rem;">الإجابة: ${highlightMatch(q.answer, searchState.query)}</div>
-        ${q.explanation ? `<div style="font-size:0.82rem;color:var(--md-sys-color-on-surface-variant);">${highlightMatch(q.explanation, searchState.query)}</div>` : ''}
+        <div style="color:var(--positive);font-weight:700;font-size:0.88rem;">الإجابة: ${highlightMatch(q.answer, searchState.query)}</div>
       </article>
     `,
     )
@@ -1078,38 +1089,20 @@ function renderSearchView() {
    EVENT WIRING & INITIALIZATION
    ========================================================================== */
 function wireEvents() {
-  // Top bar scroll elevation
   window.addEventListener('scroll', () => {
     document.getElementById('top-app-bar')?.classList.toggle('scrolled', window.scrollY > 8);
   }, { passive: true });
 
-  // Theme, sound, font, settings
   document.getElementById('theme-btn').addEventListener('click', () => {
     prefs.theme = prefs.theme === 'dark' ? 'light' : 'dark';
     storage.setSetting('theme', prefs.theme);
     applyTheme();
   });
 
-  document.getElementById('sound-btn').addEventListener('click', () => {
-    prefs.sound = !prefs.sound;
-    storage.setSetting('sound', prefs.sound);
-    document.getElementById('setting-sound').checked = prefs.sound;
-    applySoundIcon();
-    showSnackbar(prefs.sound ? 'تم تفعيل المؤثرات الصوتية' : 'تم كتم الصوت');
-  });
-
-  document.getElementById('font-btn').addEventListener('click', () => {
-    prefs.fontScale = prefs.fontScale === 1.0 ? 1.12 : prefs.fontScale === 1.12 ? 1.24 : 1.0;
-    storage.setSetting('fontScale', prefs.fontScale);
-    applyFontScale();
-    const label = prefs.fontScale === 1.0 ? 'عادي' : prefs.fontScale === 1.12 ? 'كبير' : 'كبير جداً';
-    showSnackbar(`حجم الخط: ${label}`);
-  });
-
   document.getElementById('settings-btn').addEventListener('click', () => openModal('settings-modal'));
 
-  // Subject switcher
-  document.querySelectorAll('.m3-segment-btn').forEach((btn) => {
+  // Subject switcher (silent switch — no toast/snackbar notification)
+  document.querySelectorAll('.ex-subject-bar-wrap .ex-seg').forEach((btn) => {
     btn.addEventListener('click', () => {
       const sub = btn.dataset.subject;
       prefs.subject = sub;
@@ -1118,21 +1111,17 @@ function wireEvents() {
       const active = getActiveViewName();
       if (active === 'topics') renderTopicsList();
       else renderStagesList();
-      showSnackbar(`تم التبديل إلى: ${SUBJECT_META[sub].name}`);
     });
   });
 
-  // Navigation items (Bottom bar & Rail)
   document.querySelectorAll('[data-nav]').forEach((el) => {
     el.addEventListener('click', () => showView(el.dataset.nav));
   });
 
-  // Exam quick start buttons
   document.querySelectorAll('[data-action="start-exam"]').forEach((el) => {
     el.addEventListener('click', startExamSimulation);
   });
 
-  // Stages & Topics delegation
   document.getElementById('stages-container').addEventListener('click', (e) => {
     const card = e.target.closest('[data-start-stage]');
     if (card) startStage(Number(card.dataset.startStage));
@@ -1143,7 +1132,6 @@ function wireEvents() {
     if (card) startTopic(card.dataset.startTopic);
   });
 
-  // Resume Banner
   document.getElementById('continue-resume-btn').addEventListener('click', resumeSavedSession);
   document.getElementById('discard-resume-btn').addEventListener('click', () => {
     storage.clearActiveSession();
@@ -1151,7 +1139,6 @@ function wireEvents() {
     showSnackbar('تم تجاهل الجلسة السابقة');
   });
 
-  // Quiz toolbar & actions
   document.getElementById('quiz-exit-btn').addEventListener('click', async () => {
     if (session && !session.getState().finished && Object.keys(session.getState().answers).length > 0) {
       const ok = await showConfirm({
@@ -1240,7 +1227,6 @@ function wireEvents() {
     const dx = e.changedTouches[0].clientX - touchStartX;
     const dy = e.changedTouches[0].clientY - touchStartY;
     if (Math.abs(dx) < 65 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
-    // In RTL: swiping right-to-left (dx < 0) advances, left-to-right (dx > 0) goes back
     if (dx < 0 && session.next()) {
       storage.saveActiveSession(session.serialize());
       renderCurrentQuestion();
@@ -1250,11 +1236,9 @@ function wireEvents() {
     }
   }, { passive: true });
 
-  // Mistakes & Bookmarks Quiz Launchers
   document.getElementById('start-mistakes-quiz-btn').addEventListener('click', startMistakesQuiz);
   document.getElementById('start-bookmarks-quiz-btn').addEventListener('click', startBookmarksQuiz);
 
-  // Search Input
   const searchInput = document.getElementById('search-input');
   searchInput.addEventListener('input', (e) => {
     searchState.query = e.target.value;
@@ -1268,7 +1252,6 @@ function wireEvents() {
     searchInput.focus();
   });
 
-  // Results Modal Buttons
   document.getElementById('res-next-btn').addEventListener('click', () => {
     closeModal('results-modal');
     const st = session?.getState();
@@ -1304,7 +1287,7 @@ function wireEvents() {
     else if (st.mode === 'bookmarks') startBookmarksQuiz();
   });
 
-  // Settings Toggles & Backup
+  // Settings Switches
   const settingBindings = [
     ['setting-random-q', 'random_q', 'randomQ'],
     ['setting-random-opts', 'random_opts', 'randomOpts'],
@@ -1319,42 +1302,9 @@ function wireEvents() {
     el.addEventListener('change', () => {
       prefs[prop] = el.checked;
       storage.setSetting(storeKey, el.checked);
-      if (prop === 'sound') applySoundIcon();
       showSnackbar('تم حفظ الإعداد');
     });
   }
-
-  document.getElementById('export-backup-btn').addEventListener('click', () => {
-    const blob = new Blob([storage.exportBackup()], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `national-exam-backup-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-    showSnackbar('تم تصدير النسخة الاحتياطية');
-  });
-
-  document.getElementById('import-backup-btn').addEventListener('click', () => {
-    document.getElementById('import-backup-input').click();
-  });
-
-  document.getElementById('import-backup-input').addEventListener('change', async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const text = await file.text();
-    const res = storage.importBackup(text);
-    if (res.success) {
-      prefs = storage.load();
-      updateNavBadges();
-      renderStagesList();
-      closeModal('settings-modal');
-      showSnackbar('تم استيراد التقدم بنجاح');
-    } else {
-      showSnackbar(res.error || 'تعذر قراءة الملف');
-    }
-    e.target.value = '';
-  });
 
   document.getElementById('reset-data-btn').addEventListener('click', async () => {
     const ok = await showConfirm({
@@ -1374,7 +1324,7 @@ function wireEvents() {
   });
 
   // Modal scrim & close buttons
-  document.querySelectorAll('.m3-sheet-backdrop').forEach((backdrop) => {
+  document.querySelectorAll('.ex-sheet-backdrop').forEach((backdrop) => {
     backdrop.addEventListener('click', (e) => {
       if (e.target === backdrop) {
         if (backdrop.id === 'confirm-modal') resolveConfirm(false);
@@ -1393,7 +1343,7 @@ function wireEvents() {
   // Keyboard shortcuts
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      const openBackdrop = document.querySelector('.m3-sheet-backdrop.active');
+      const openBackdrop = document.querySelector('.ex-sheet-backdrop.active');
       if (openBackdrop) {
         if (openBackdrop.id === 'confirm-modal') resolveConfirm(false);
         else closeModal(openBackdrop.id);
@@ -1405,7 +1355,7 @@ function wireEvents() {
     if (getActiveViewName() !== 'quiz' || !session) return;
 
     if (['1', '2', '3', '4'].includes(e.key)) {
-      const opts = document.querySelectorAll('#q-options .m3-option-btn');
+      const opts = document.querySelectorAll('#q-options .ex-option-btn');
       const target = opts[Number(e.key) - 1];
       if (target && !target.classList.contains('disabled')) target.click();
     } else if (e.key === 'Enter') {
@@ -1427,11 +1377,10 @@ function wireEvents() {
       return;
     }
 
-    const activeModal = document.querySelector('.m3-sheet-backdrop.active');
+    const activeModal = document.querySelector('.ex-sheet-backdrop.active');
     if (activeModal) {
       if (activeModal.id === 'confirm-modal') resolveConfirm(false);
       else activeModal.classList.remove('active');
-      updateFabVisibility();
       return;
     }
 
@@ -1464,9 +1413,8 @@ function wireEvents() {
 }
 
 function init() {
+  hydrateIcons();
   applyTheme();
-  applySoundIcon();
-  applyFontScale();
   applySubjectTheme();
   updateNavBadges();
   wireEvents();

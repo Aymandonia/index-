@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#111413" id="meta-theme-color">
+  <meta name="theme-color" content="#181311" id="meta-theme-color">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>الامتحان الوطني الشامل | المنصة التفاعلية</title>
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23006B48'/%3E%3Ctext x='32' y='43' font-size='34' font-weight='700' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif'%3E%D8%B6%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23146b48'/%3E%3Ctext x='32' y='43' font-size='34' font-weight='700' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif'%3E%D8%B6%3C/text%3E%3C/svg%3E">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Google+Sans+Code:wght@400;500;600&family=Google+Sans+Flex:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="./design/tokens.css">
   <link rel="stylesheet" href="./design/kit.css">
@@ -21,221 +21,231 @@
 <body data-subject="arabic">
   <canvas id="confetti-layer" aria-hidden="true"></canvas>
 
-  <div class="m3-scaffold">
+  <div class="ex-scaffold">
     <!-- Desktop / Tablet Navigation Rail (>= 840px) -->
-    <aside class="m3-nav-rail" aria-label="التنقل الرئيسي">
-      <button class="m3-rail-fab" data-action="start-exam" title="بدء محاكي الامتحان الوطني" aria-label="محاكي الامتحان">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4V8z" fill="currentColor"/></svg>
+    <aside class="ex-rail" aria-label="التنقل الرئيسي">
+      <button class="ex-press ex-fab t-primary-container" data-action="start-exam" title="بدء محاكي الامتحان الوطني" aria-label="محاكي الامتحان">
+        <span data-icon="play_arrow" data-filled="true"></span>
       </button>
 
-      <button class="m3-nav-item active" data-nav="stages" aria-label="المراحل">
-        <span class="m3-nav-pill">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
-        </span>
-        <span class="m3-nav-label">المراحل</span>
-      </button>
+      <div class="ex-rail-items">
+        <button class="ex-press ex-navitem is-active" data-nav="stages" aria-label="المراحل" aria-current="page">
+          <span class="ex-navpill">
+            <span data-icon="grid_view" data-icon-class="outline-icon"></span>
+            <span data-icon="grid_view" data-filled="true" data-icon-class="filled-icon"></span>
+          </span>
+          <span class="ex-nav-label">المراحل</span>
+        </button>
 
-      <button class="m3-nav-item" data-nav="topics" aria-label="المواضيع">
-        <span class="m3-nav-pill">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke-linecap="round"/></svg>
-        </span>
-        <span class="m3-nav-label">المواضيع</span>
-      </button>
+        <button class="ex-press ex-navitem" data-nav="topics" aria-label="المواضيع">
+          <span class="ex-navpill">
+            <span data-icon="category" data-icon-class="outline-icon"></span>
+            <span data-icon="category" data-filled="true" data-icon-class="filled-icon"></span>
+          </span>
+          <span class="ex-nav-label">المواضيع</span>
+        </button>
 
-      <button class="m3-nav-item" data-nav="mistakes" aria-label="الأخطاء">
-        <span class="m3-nav-pill">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01" stroke-linecap="round"/></svg>
-          <span class="m3-nav-badge tabular-nums" data-badge="mistakes" hidden>0</span>
-        </span>
-        <span class="m3-nav-label">الأخطاء</span>
-      </button>
+        <button class="ex-press ex-navitem" data-nav="mistakes" aria-label="الأخطاء">
+          <span class="ex-navpill">
+            <span data-icon="error" data-icon-class="outline-icon"></span>
+            <span data-icon="error" data-filled="true" data-icon-class="filled-icon"></span>
+            <span class="ex-badge is-count tnum" data-badge="mistakes" hidden>0</span>
+          </span>
+          <span class="ex-nav-label">الأخطاء</span>
+        </button>
 
-      <button class="m3-nav-item" data-nav="bookmarks" aria-label="المفضلة">
-        <span class="m3-nav-pill">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-          <span class="m3-nav-badge tabular-nums" data-badge="bookmarks" hidden>0</span>
-        </span>
-        <span class="m3-nav-label">المفضلة</span>
-      </button>
+        <button class="ex-press ex-navitem" data-nav="bookmarks" aria-label="المفضلة">
+          <span class="ex-navpill">
+            <span data-icon="bookmark" data-icon-class="outline-icon"></span>
+            <span data-icon="bookmark" data-filled="true" data-icon-class="filled-icon"></span>
+            <span class="ex-badge is-count tnum" data-badge="bookmarks" hidden>0</span>
+          </span>
+          <span class="ex-nav-label">المفضلة</span>
+        </button>
 
-      <button class="m3-nav-item" data-nav="search" aria-label="البحث">
-        <span class="m3-nav-pill">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>
-        </span>
-        <span class="m3-nav-label">البحث</span>
-      </button>
+        <button class="ex-press ex-navitem" data-nav="search" aria-label="البحث">
+          <span class="ex-navpill">
+            <span data-icon="search" data-icon-class="outline-icon"></span>
+            <span data-icon="search" data-filled="true" data-icon-class="filled-icon"></span>
+          </span>
+          <span class="ex-nav-label">البحث</span>
+        </button>
+      </div>
     </aside>
 
-    <div class="m3-main-column">
+    <div class="ex-main-column">
       <!-- Top App Bar -->
-      <header class="m3-top-app-bar" id="top-app-bar">
-        <div class="m3-top-bar-inner">
-          <button class="m3-brand-btn" data-nav="stages" aria-label="العودة إلى المراحل">
-            <span class="m3-brand-avatar" id="brand-avatar">ض</span>
-            <span>
-              <div class="m3-brand-title" id="brand-title">الامتحان الوطني الشامل</div>
-              <div class="m3-brand-subtitle" id="brand-subtitle">بوابة التدريب والمراجعة الذكية</div>
+      <header class="ex-top-bar" id="top-app-bar">
+        <div class="ex-top-bar-inner">
+          <button class="ex-press ex-brand-btn" data-nav="stages" aria-label="العودة إلى المراحل">
+            <span id="brand-avatar-slot"></span>
+            <span class="ex-brand-meta">
+              <span class="ex-brand-title" id="brand-title" style="display:block;">الامتحان الوطني الشامل</span>
+              <span class="ex-brand-subtitle" id="brand-subtitle" style="display:block;">بوابة التدريب والمراجعة الذكية</span>
             </span>
           </button>
 
-          <div class="m3-top-actions">
-            <button class="m3-icon-btn" id="theme-btn" title="تبديل المظهر الفاتح/الداكن" aria-label="تبديل المظهر"></button>
-            <button class="m3-icon-btn" id="sound-btn" title="كتم أو تفعيل الصوت" aria-label="الصوت"></button>
-            <button class="m3-icon-btn" id="font-btn" title="تغيير حجم الخط" aria-label="حجم الخط">
-              <span style="font-weight:700;font-size:0.9rem;">Aa</span>
-            </button>
-            <button class="m3-icon-btn" id="settings-btn" title="الإعدادات" aria-label="الإعدادات">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+          <div class="ex-top-actions">
+            <button class="ex-press ex-iconbtn" id="theme-btn" title="تبديل المظهر الفاتح/الداكن" aria-label="تبديل المظهر"></button>
+            <button class="ex-press ex-iconbtn" id="settings-btn" title="الإعدادات" aria-label="الإعدادات">
+              <span data-icon="tune"></span>
             </button>
           </div>
         </div>
       </header>
 
-      <!-- Subject Segmented Switcher -->
-      <div class="m3-subject-bar-wrap">
-        <div class="m3-segmented-group" role="tablist" aria-label="اختيار المادة">
-          <button class="m3-segment-btn active" role="tab" aria-selected="true" id="pill-sub-arabic" data-subject="arabic">
-            <span class="seg-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+      <!-- Subject Connected Button Group -->
+      <div class="ex-subject-bar-wrap">
+        <div class="ex-bgroup t-secondary" role="tablist" aria-label="اختيار المادة">
+          <button class="ex-press ex-seg is-selected" role="tab" aria-selected="true" id="pill-sub-arabic" data-subject="arabic">
+            <span data-icon="menu_book"></span>
             <span>العربية</span>
           </button>
-          <button class="m3-segment-btn" role="tab" aria-selected="false" id="pill-sub-computer" data-subject="computer">
-            <span class="seg-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <button class="ex-press ex-seg" role="tab" aria-selected="false" id="pill-sub-computer" data-subject="computer">
+            <span data-icon="computer"></span>
             <span>الحاسوب</span>
           </button>
-          <button class="m3-segment-btn" role="tab" aria-selected="false" id="pill-sub-english" data-subject="english">
-            <span class="seg-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <button class="ex-press ex-seg" role="tab" aria-selected="false" id="pill-sub-english" data-subject="english">
+            <span data-icon="translate"></span>
             <span>الإنكليزية</span>
           </button>
-          <button class="m3-segment-btn" role="tab" aria-selected="false" id="pill-sub-all" data-subject="all">
-            <span class="seg-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <button class="ex-press ex-seg" role="tab" aria-selected="false" id="pill-sub-all" data-subject="all">
+            <span data-icon="auto_awesome"></span>
             <span>الشامل</span>
           </button>
         </div>
       </div>
 
       <!-- Main Views Container -->
-      <main class="m3-content-pane">
-        <!-- 1. Stages View -->
+      <main class="ex-content-pane">
+        <!-- 1. Stages Hub View -->
         <section class="view-stage active" id="view-stages">
-          <div class="m3-hero-card">
-            <div>
-              <div class="m3-hero-eyebrow">
-                <span class="m3-pill-badge" id="hero-pill-badge">منهاج الاختبار الوطني</span>
-                <span class="m3-pill-badge tabular-nums" id="hero-streak-badge">سلسلة 0 يوم</span>
+          <div class="ex-hub-stack">
+            <div class="ex-card v-primary">
+              <div class="ex-hero-head">
+                <span class="ex-badge is-mono t-primary" id="hero-pill-badge">
+                  <span class="dot"></span>
+                  <span>منهاج العربية المعتمد</span>
+                </span>
+                <span class="ex-badge is-mono t-tertiary tnum" id="hero-streak-badge">
+                  <span data-icon="local_fire_department" data-filled="true" data-sm="true"></span>
+                  <span>سلسلة 0 يوم</span>
+                </span>
               </div>
-              <h1 class="m3-hero-title" id="hero-banner-title">اللغة العربية: مراحل متدرجة</h1>
-              <p class="m3-hero-desc" id="hero-banner-desc">مراحل تراكمية متدرجة الصعوبة مع شروحات علمية فورية لتثبيت القواعد.</p>
+
+              <div>
+                <h1 class="display-small" id="hero-banner-title">اللغة العربية: مراحل متدرجة</h1>
+                <p class="body-medium" style="opacity:0.9;margin-top:4px;" id="hero-banner-desc">مراحل تراكمية متدرجة الصعوبة مع تلميحات عربية ذكية لتثبيت القواعد.</p>
+              </div>
+
+              <div class="ex-stats">
+                <div class="ex-stat">
+                  <span class="v tnum" id="hero-stat-questions">547</span>
+                  <span class="l">سؤالاً متاحاً</span>
+                </div>
+                <div class="ex-stat">
+                  <span class="v tnum" id="hero-stat-mastery">0%</span>
+                  <span class="l">إنجاز المراحل</span>
+                </div>
+              </div>
+
+              <button class="ex-press ex-btn v-filled size-md full" data-action="start-exam">
+                <span data-icon="play_arrow" data-filled="true"></span>
+                <span>بدء محاكي الامتحان</span>
+              </button>
             </div>
 
-            <div class="m3-hero-stats-strip">
-              <div class="m3-stat-tile">
-                <div class="m3-stat-val tabular-nums" id="hero-stat-questions">547</div>
-                <div class="m3-stat-lbl">سؤالاً متاحاً</div>
-              </div>
-              <div class="m3-stat-tile">
-                <div class="m3-stat-val tabular-nums" id="hero-stat-mastery">0%</div>
-                <div class="m3-stat-lbl">إنجاز المراحل</div>
-              </div>
-              <button class="m3-btn m3-btn-filled" data-action="start-exam">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-                <span>محاكي الامتحان</span>
+            <div class="ex-hub-pair">
+              <button class="ex-press ex-card v-tertiary pad-sm is-pressable" data-nav="topics">
+                <span class="title-medium">التدريب حسب المحور</span>
+                <span class="body-medium" style="opacity:0.88;">تصفح المواضيع النحوية والتقنية واللغوية بتركيز.</span>
+              </button>
+              <button class="ex-press ex-card v-secondary pad-sm is-pressable" data-nav="mistakes">
+                <span class="title-medium">دفتر الأخطاء الذكي</span>
+                <span class="body-medium" style="opacity:0.88;">راجع الأسئلة التي أخطأت فيها حتى تتقنها.</span>
               </button>
             </div>
           </div>
 
-          <!-- Resume Unfinished Session Banner -->
-          <div class="m3-resume-card" id="resume-session-card" hidden>
+          <!-- Resume Unfinished Session Card -->
+          <div class="ex-card v-tertiary pad-sm ex-resume-banner" id="resume-session-card" hidden>
             <div>
-              <div style="font-weight:700;font-size:0.96rem;">لديك جلسة غير مكتملة</div>
-              <div style="font-size:0.84rem;opacity:0.9;" id="resume-session-meta">المرحلة 1 — السؤال 1 من 20</div>
+              <div class="title-medium">لديك جلسة غير مكتملة</div>
+              <div class="body-medium" style="opacity:0.88;" id="resume-session-meta">المرحلة 1 — السؤال 1 من 20</div>
             </div>
-            <div style="display:flex;gap:8px;">
-              <button class="m3-btn m3-btn-text" id="discard-resume-btn">تجاهل</button>
-              <button class="m3-btn m3-btn-filled" id="continue-resume-btn">استكمال الجلسة</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="ex-press ex-btn v-text" id="discard-resume-btn">تجاهل</button>
+              <button class="ex-press ex-btn v-filled" id="continue-resume-btn">استكمال الجلسة</button>
             </div>
           </div>
 
-          <div class="m3-cards-grid" id="stages-container"></div>
+          <div class="ex-cards-grid" id="stages-container"></div>
         </section>
 
         <!-- 2. Topics View -->
         <section class="view-stage" id="view-topics">
-          <div class="m3-hero-card">
-            <div>
-              <div class="m3-hero-eyebrow">
-                <span class="m3-pill-badge">التصنيف الموضوعي</span>
+          <div class="ex-hub-stack">
+            <div class="ex-card v-primary">
+              <div class="ex-hero-head">
+                <span class="ex-badge is-mono t-primary">
+                  <span class="dot"></span>
+                  <span>التصنيف الموضوعي</span>
+                </span>
               </div>
-              <h2 class="m3-hero-title">التدريب التخصصي حسب المحور</h2>
-              <p class="m3-hero-desc">اختر محوراً محدداً لمراجعة كافة جزئياته وحالاته الامتحانية بتركيز عالٍ.</p>
+              <h2 class="headline-medium">التدريب التخصصي حسب المحور</h2>
+              <p class="body-medium" style="opacity:0.9;">اختر محوراً محدداً لمراجعة كافة جزئياته وحالاته الامتحانية بتركيز عالٍ.</p>
             </div>
           </div>
 
-          <div class="m3-cards-grid" id="topics-container"></div>
+          <div class="ex-cards-grid" id="topics-container"></div>
         </section>
 
         <!-- 3. Quiz Focus View -->
         <section class="view-stage" id="view-quiz">
-          <div class="m3-quiz-bar">
-            <div class="m3-quiz-title-wrap">
-              <button class="m3-icon-btn tonal" id="quiz-exit-btn" title="العودة للقائمة" aria-label="العودة للقائمة">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          <div class="ex-quiz-topbar">
+            <div class="ex-quiz-title-wrap">
+              <button class="ex-press ex-iconbtn v-tonal" id="quiz-exit-btn" title="العودة للقائمة" aria-label="العودة للقائمة">
+                <span data-icon="arrow_back"></span>
               </button>
-              <span class="m3-quiz-title" id="quiz-header-title">المرحلة 1</span>
+              <span class="ex-quiz-title" id="quiz-header-title">المرحلة 1</span>
             </div>
 
-            <div class="m3-quiz-tools">
-              <span class="m3-timer-chip tabular-nums" id="quiz-timer-chip" hidden>30:00</span>
-              <span class="m3-score-chip tabular-nums" id="quiz-live-score">100 / 100</span>
-              <button class="m3-icon-btn" id="flag-current-btn" title="تعليم للمراجعة" aria-label="تعليم للمراجعة"></button>
-              <button class="m3-icon-btn" id="bookmark-current-btn" title="حفظ في المفضلة" aria-label="حفظ في المفضلة"></button>
-              <button class="m3-icon-btn" id="grid-open-btn" title="شبكة الأسئلة" aria-label="شبكة الأسئلة">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>
-              </button>
-              <button class="m3-icon-btn" id="quiz-restart-btn" title="إعادة الجلسة" aria-label="إعادة الجلسة">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>
+            <div class="ex-quiz-status-pills">
+              <span class="ex-timer-pill tnum" id="quiz-timer-chip" hidden>30:00</span>
+              <span class="ex-score-pill tnum" id="quiz-live-score">100 / 100</span>
+              <button class="ex-press ex-iconbtn size-sm" id="quiz-restart-btn" title="إعادة الجلسة" aria-label="إعادة الجلسة">
+                <span data-icon="refresh"></span>
               </button>
             </div>
           </div>
 
-          <div class="m3-linear-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="quiz-progress-bar">
-            <div class="m3-linear-fill" id="quiz-progress-fill" style="width: 0%;"></div>
-            <span class="m3-linear-stop-dot" aria-hidden="true"></span>
+          <!-- Expressive Wavy Progress -->
+          <div class="ex-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="تقدم الجلسة" id="quiz-progress-bar">
+            <div id="quiz-wavy-svg"></div>
           </div>
 
-          <article class="m3-question-card" id="main-question-card">
-            <div class="m3-q-meta">
+          <article class="ex-question-card" id="main-question-card">
+            <div class="ex-q-meta">
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                <span class="m3-tag" id="q-index-badge">1 / 20</span>
-                <span class="m3-tag" id="q-category">التصنيف</span>
-                <span class="m3-tag medium" id="q-difficulty">متوسط</span>
+                <span class="ex-badge is-mono tnum" id="q-index-badge">1 / 20</span>
+                <span class="ex-badge t-secondary" id="q-category">التصنيف</span>
+                <span class="ex-badge t-warning" id="q-difficulty">متوسط</span>
               </div>
               <div id="q-extra-badges"></div>
             </div>
 
-            <div class="m3-q-body" id="q-text">جاري تجهيز السؤال...</div>
+            <div class="ex-q-body" id="q-text">جاري تجهيز السؤال...</div>
 
-            <div class="m3-options-stack" id="q-options" role="radiogroup" aria-label="خيارات الإجابة"></div>
+            <div class="ex-options-stack" id="q-options" role="radiogroup" aria-label="خيارات الإجابة"></div>
 
-            <!-- Hint Callout -->
-            <div class="m3-callout-card m3-callout-hint" id="q-hint-card" hidden>
+            <!-- Helpful Arabic Hint Callout -->
+            <div class="ex-hint-card" id="q-hint-card" hidden>
               <span id="q-hint-icon"></span>
               <div><strong>تلميح إرشادي:</strong> <span id="q-hint-text"></span></div>
             </div>
-
-            <!-- Scientific Explanation Callout (Previously hidden in data!) -->
-            <div class="m3-callout-card m3-callout-explanation" id="q-explanation-card" hidden>
-              <span id="q-explanation-icon"></span>
-              <div><strong>التوضيح العلمي:</strong> <span id="q-explanation-text"></span></div>
-            </div>
           </article>
 
-          <div class="m3-quiz-actions">
-            <button class="m3-btn m3-btn-outlined" id="prev-btn">السابق</button>
-            <button class="m3-btn m3-btn-tonal" id="hint-btn">تلميح</button>
-            <button class="m3-btn m3-btn-filled" id="next-btn">التالي</button>
-          </div>
-
-          <div class="m3-kbd-legend">
+          <div class="ex-kbd-legend">
             <span><kbd>1</kbd>-<kbd>4</kbd> اختيار</span>
             <span><kbd>Enter</kbd> التالي</span>
             <span><kbd>Space</kbd> تلميح</span>
@@ -245,252 +255,347 @@
 
         <!-- 4. Mistakes View -->
         <section class="view-stage" id="view-mistakes">
-          <div class="m3-hero-card">
-            <div>
-              <div class="m3-hero-eyebrow"><span class="m3-pill-badge">التركيز والمراجعة</span></div>
-              <h2 class="m3-hero-title">دفتر الأخطاء الذكي</h2>
-              <p class="m3-hero-desc">يجمع كل سؤال أخطأت فيه لتتدرب عليه مجدداً، ويحذفه تلقائياً فور إتقانه.</p>
-            </div>
-            <div>
-              <button class="m3-btn m3-btn-filled" id="start-mistakes-quiz-btn">بدء مراجعة الأخطاء</button>
+          <div class="ex-hub-stack">
+            <div class="ex-card v-primary">
+              <div class="ex-hero-head">
+                <span class="ex-badge is-mono t-primary">
+                  <span class="dot"></span>
+                  <span>التركيز والمراجعة</span>
+                </span>
+              </div>
+              <h2 class="headline-medium">دفتر الأخطاء الذكي</h2>
+              <p class="body-medium" style="opacity:0.9;">يجمع كل سؤال أخطأت فيه لتتدرب عليه مجدداً، ويحذفه تلقائياً فور إتقانه.</p>
+              <button class="ex-press ex-btn v-filled size-md full" id="start-mistakes-quiz-btn">
+                <span data-icon="play_arrow" data-filled="true"></span>
+                <span>بدء مراجعة الأخطاء</span>
+              </button>
             </div>
           </div>
 
-          <div class="m3-chips-row" id="mistakes-filter-chips"></div>
-          <div class="m3-cards-grid" id="mistakes-list"></div>
+          <div class="ex-bgroup t-secondary" style="margin-bottom:16px;" id="mistakes-filter-chips" role="radiogroup" aria-label="تصفية الأخطاء حسب المادة"></div>
+          <div class="ex-cards-grid" id="mistakes-list"></div>
         </section>
 
         <!-- 5. Bookmarks View -->
         <section class="view-stage" id="view-bookmarks">
-          <div class="m3-hero-card">
-            <div>
-              <div class="m3-hero-eyebrow"><span class="m3-pill-badge">المحفوظات</span></div>
-              <h2 class="m3-hero-title">الأسئلة المفضلة</h2>
-              <p class="m3-hero-desc">مرجعك السريع للأسئلة المهمة التي قمت بحفظها أثناء التدريب.</p>
-            </div>
-            <div>
-              <button class="m3-btn m3-btn-filled" id="start-bookmarks-quiz-btn">اختبار المفضلة</button>
+          <div class="ex-hub-stack">
+            <div class="ex-card v-primary">
+              <div class="ex-hero-head">
+                <span class="ex-badge is-mono t-primary">
+                  <span class="dot"></span>
+                  <span>المحفوظات</span>
+                </span>
+              </div>
+              <h2 class="headline-medium">الأسئلة المفضلة</h2>
+              <p class="body-medium" style="opacity:0.9;">مرجعك السريع للأسئلة المهمة التي قمت بحفظها أثناء التدريب.</p>
+              <button class="ex-press ex-btn v-filled size-md full" id="start-bookmarks-quiz-btn">
+                <span data-icon="play_arrow" data-filled="true"></span>
+                <span>اختبار المفضلة</span>
+              </button>
             </div>
           </div>
 
-          <div class="m3-chips-row" id="bookmarks-filter-chips"></div>
-          <div class="m3-cards-grid" id="bookmarks-list"></div>
+          <div class="ex-bgroup t-secondary" style="margin-bottom:16px;" id="bookmarks-filter-chips" role="radiogroup" aria-label="تصفية المفضلة حسب المادة"></div>
+          <div class="ex-cards-grid" id="bookmarks-list"></div>
         </section>
 
         <!-- 6. Search View -->
         <section class="view-stage" id="view-search">
-          <div class="m3-search-field">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>
-            <input type="search" id="search-input" placeholder="ابحث في الأسئلة، الإجابات، أو الشروحات..." aria-label="البحث في بنك الأسئلة">
-            <button class="m3-icon-btn" id="search-clear-btn" title="مسح البحث" aria-label="مسح البحث" hidden>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          <label class="ex-search">
+            <span class="ex-search-lead">
+              <span data-icon="search"></span>
+            </span>
+            <input type="search" id="search-input" placeholder="ابحث في الأسئلة أو الإجابات..." aria-label="البحث في بنك الأسئلة">
+            <button class="ex-press ex-iconbtn size-sm" id="search-clear-btn" title="مسح البحث" aria-label="مسح البحث" hidden>
+              <span data-icon="close"></span>
             </button>
-          </div>
+          </label>
 
-          <div class="m3-chips-row" id="search-subject-chips"></div>
-          <div class="m3-chips-row" id="search-diff-chips"></div>
+          <div class="ex-bgroup t-secondary" style="margin-bottom:10px;" id="search-subject-chips" role="radiogroup" aria-label="تصفية البحث حسب المادة"></div>
+          <div class="ex-bgroup t-container" style="margin-bottom:14px;" id="search-diff-chips" role="radiogroup" aria-label="تصفية البحث حسب الصعوبة"></div>
 
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap;">
-            <span id="search-summary-text" style="font-size:0.86rem;color:var(--md-sys-color-on-surface-variant);"></span>
-            <button class="m3-btn m3-btn-tonal" id="practice-search-btn" hidden>تدرب على النتائج</button>
+            <span id="search-summary-text" class="body-medium" style="color:var(--on-surface-variant);"></span>
+            <button class="ex-press ex-btn v-tonal" id="practice-search-btn" hidden>تدرب على النتائج</button>
           </div>
 
-          <div class="m3-cards-grid" id="search-results-container"></div>
+          <div class="ex-cards-grid" id="search-results-container"></div>
           <div style="text-align:center;margin-top:16px;">
-            <button class="m3-btn m3-btn-outlined" id="search-load-more-btn" hidden>عرض المزيد من النتائج</button>
+            <button class="ex-press ex-btn v-outlined" id="search-load-more-btn" hidden>عرض المزيد من النتائج</button>
           </div>
         </section>
       </main>
     </div>
   </div>
 
-  <!-- Mobile Extended FAB (Exam Quick Start) -->
-  <button class="m3-extended-fab" id="mobile-exam-fab" data-action="start-exam">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-    <span>محاكي الامتحان</span>
-  </button>
-
-  <!-- Mobile Bottom Navigation Bar (5 M3 Destinations) -->
-  <nav class="m3-bottom-nav" id="mobile-bottom-nav" aria-label="شريط التنقل السفلي">
-    <button class="m3-nav-item active" data-nav="stages" aria-label="المراحل">
-      <span class="m3-nav-pill">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
-      </span>
-      <span class="m3-nav-label">المراحل</span>
-    </button>
-
-    <button class="m3-nav-item" data-nav="topics" aria-label="المواضيع">
-      <span class="m3-nav-pill">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke-linecap="round"/></svg>
-      </span>
-      <span class="m3-nav-label">المواضيع</span>
-    </button>
-
-    <button class="m3-nav-item" data-nav="mistakes" aria-label="الأخطاء">
-      <span class="m3-nav-pill">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01" stroke-linecap="round"/></svg>
-        <span class="m3-nav-badge tabular-nums" data-badge="mistakes" hidden>0</span>
-      </span>
-      <span class="m3-nav-label">الأخطاء</span>
-    </button>
-
-    <button class="m3-nav-item" data-nav="bookmarks" aria-label="المفضلة">
-      <span class="m3-nav-pill">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-        <span class="m3-nav-badge tabular-nums" data-badge="bookmarks" hidden>0</span>
-      </span>
-      <span class="m3-nav-label">المفضلة</span>
-    </button>
-
-    <button class="m3-nav-item" data-nav="search" aria-label="البحث">
-      <span class="m3-nav-pill">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>
-      </span>
-      <span class="m3-nav-label">البحث</span>
-    </button>
-  </nav>
-
-  <!-- Results Bottom Sheet / Dialog -->
-  <div class="m3-sheet-backdrop" id="results-modal" role="dialog" aria-modal="true" aria-labelledby="res-rating">
-    <div class="m3-sheet-container">
-      <div class="m3-drag-handle"></div>
-      <div style="text-align:center;margin-bottom:16px;">
-        <div style="font-size:2.4rem;font-weight:700;color:var(--md-sys-color-primary);" class="tabular-nums" id="res-score">100%</div>
-        <h3 class="m3-sheet-title" id="res-rating">أداء متميز</h3>
-        <div class="m3-stars-row" style="justify-content:center;margin-top:6px;" id="res-stars"></div>
-      </div>
-
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px;">
-        <div class="m3-stat-tile">
-          <div class="m3-stat-val tabular-nums" style="color:var(--md-sys-color-success);" id="res-correct">0</div>
-          <div class="m3-stat-lbl">إجابات صحيحة</div>
-        </div>
-        <div class="m3-stat-tile">
-          <div class="m3-stat-val tabular-nums" style="color:var(--md-sys-color-error);" id="res-wrong">0</div>
-          <div class="m3-stat-lbl">إجابات خاطئة</div>
-        </div>
-        <div class="m3-stat-tile">
-          <div class="m3-stat-val tabular-nums" id="res-accuracy">100%</div>
-          <div class="m3-stat-lbl">نسبة الدقة</div>
-        </div>
-        <div class="m3-stat-tile">
-          <div class="m3-stat-val tabular-nums" style="color:var(--md-sys-color-warning);" id="res-hints">0</div>
-          <div class="m3-stat-lbl">تلميحات</div>
-        </div>
-      </div>
-
-      <div style="display:flex;flex-direction:column;gap:8px;">
-        <button class="m3-btn m3-btn-filled" id="res-next-btn">الانتقال للمرحلة التالية</button>
-        <button class="m3-btn m3-btn-tonal" id="res-review-all-btn">استعراض جميع الإجابات والشروحات</button>
-        <button class="m3-btn m3-btn-outlined" id="res-review-mistakes-btn">مراجعة الأخطاء فقط</button>
-        <button class="m3-btn m3-btn-text" id="res-restart-btn">إعادة الجلسة من البداية</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Question Grid Bottom Sheet / Dialog -->
-  <div class="m3-sheet-backdrop" id="grid-modal" role="dialog" aria-modal="true" aria-labelledby="grid-sheet-title">
-    <div class="m3-sheet-container">
-      <div class="m3-drag-handle"></div>
-      <div class="m3-sheet-header">
-        <h3 class="m3-sheet-title" id="grid-sheet-title">شبكة الأسئلة</h3>
-        <button class="m3-icon-btn" data-close-modal="grid-modal" aria-label="إغلاق">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  <!-- Quiz Floating Toolbar + Next FAB (Expressive Kit FloatingToolbar) -->
+  <div class="ex-ftb-dock" id="quiz-floating-dock" aria-label="أدوات الاختبار">
+    <div class="ex-ftb-wrap">
+      <div class="ex-ftb" role="toolbar" aria-label="التحكم بالسؤال">
+        <button class="ex-press ex-ftb-btn" id="prev-btn" title="السؤال السابق" aria-label="السؤال السابق">
+          <span data-icon="arrow_back"></span>
         </button>
-      </div>
-      <div class="m3-chips-row" id="grid-filter-chips"></div>
-      <div class="m3-q-grid" id="modal-grid-container"></div>
-    </div>
-  </div>
-
-  <!-- Settings Bottom Sheet / Dialog -->
-  <div class="m3-sheet-backdrop" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-sheet-title">
-    <div class="m3-sheet-container">
-      <div class="m3-drag-handle"></div>
-      <div class="m3-sheet-header">
-        <h3 class="m3-sheet-title" id="settings-sheet-title">إعدادات المنصة</h3>
-        <button class="m3-icon-btn" data-close-modal="settings-modal" aria-label="إغلاق">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <button class="ex-press ex-ftb-btn" id="hint-btn" title="إظهار التلميح" aria-label="إظهار التلميح" aria-pressed="false">
+          <span data-icon="lightbulb" data-icon-class="icon-outline"></span>
+          <span data-icon="lightbulb" data-filled="true" data-icon-class="icon-filled"></span>
+        </button>
+        <button class="ex-press ex-ftb-btn" id="bookmark-current-btn" title="حفظ في المفضلة" aria-label="حفظ في المفضلة" aria-pressed="false">
+          <span data-icon="bookmark" data-icon-class="icon-outline"></span>
+          <span data-icon="bookmark" data-filled="true" data-icon-class="icon-filled"></span>
+        </button>
+        <button class="ex-press ex-ftb-btn" id="flag-current-btn" title="تعليم للمراجعة" aria-label="تعليم للمراجعة" aria-pressed="false">
+          <span data-icon="flag" data-icon-class="icon-outline"></span>
+          <span data-icon="flag" data-filled="true" data-icon-class="icon-filled"></span>
+        </button>
+        <button class="ex-press ex-ftb-btn" id="grid-open-btn" title="شبكة الأسئلة" aria-label="شبكة الأسئلة">
+          <span data-icon="grid_view"></span>
         </button>
       </div>
 
-      <div class="m3-setting-row">
-        <div>
-          <div class="m3-setting-title">الترتيب العشوائي للأسئلة</div>
-          <div class="m3-setting-desc">خلط ترتيب الأسئلة عند بدء كل جلسة</div>
-        </div>
-        <label class="m3-switch"><input type="checkbox" id="setting-random-q"><span class="m3-switch-track"></span></label>
-      </div>
-
-      <div class="m3-setting-row">
-        <div>
-          <div class="m3-setting-title">الترتيب العشوائي للخيارات</div>
-          <div class="m3-setting-desc">إعادة توزيع مواضع الخيارات تلقائياً</div>
-        </div>
-        <label class="m3-switch"><input type="checkbox" id="setting-random-opts"><span class="m3-switch-track"></span></label>
-      </div>
-
-      <div class="m3-setting-row">
-        <div>
-          <div class="m3-setting-title">التصحيح الفوري والشرح</div>
-          <div class="m3-setting-desc">عند الإيقاف، تُكشف النتائج بعد إنهاء الجلسة (وضع امتحان)</div>
-        </div>
-        <label class="m3-switch"><input type="checkbox" id="setting-instant-feedback"><span class="m3-switch-track"></span></label>
-      </div>
-
-      <div class="m3-setting-row">
-        <div>
-          <div class="m3-setting-title">مؤقت محاكي الامتحان</div>
-          <div class="m3-setting-desc">عداد زمني (30 دقيقة) في وضع محاكي الامتحان</div>
-        </div>
-        <label class="m3-switch"><input type="checkbox" id="setting-exam-timer"><span class="m3-switch-track"></span></label>
-      </div>
-
-      <div class="m3-setting-row">
-        <div>
-          <div class="m3-setting-title">التنقل بالسحب على الموبايل</div>
-          <div class="m3-setting-desc">اسحب يميناً أو يساراً للتنقل بين الأسئلة</div>
-        </div>
-        <label class="m3-switch"><input type="checkbox" id="setting-swipe-nav"><span class="m3-switch-track"></span></label>
-      </div>
-
-      <div class="m3-setting-row">
-        <div>
-          <div class="m3-setting-title">المؤثرات الصوتية</div>
-          <div class="m3-setting-desc">أصوات لطيفة عند الإجابة الصحيحة أو الخاطئة</div>
-        </div>
-        <label class="m3-switch"><input type="checkbox" id="setting-sound"><span class="m3-switch-track"></span></label>
-      </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;">
-        <button class="m3-btn m3-btn-tonal" id="export-backup-btn">تصدير التقدم</button>
-        <button class="m3-btn m3-btn-outlined" id="import-backup-btn">استيراد نسخة</button>
-        <input type="file" id="import-backup-input" accept="application/json" hidden>
-      </div>
-
-      <button class="m3-btn m3-btn-danger" style="width:100%;margin-top:10px;" id="reset-data-btn">
-        تصفير جميع البيانات والبدء من جديد
+      <button class="ex-press ex-fab t-primary has-label" id="next-btn" aria-label="السؤال التالي">
+        <span id="next-btn-icon"><span data-icon="arrow_forward"></span></span>
+        <span id="next-btn-label">التالي</span>
       </button>
     </div>
   </div>
 
-  <!-- Confirmation Bottom Sheet / Dialog (Replaces native confirm) -->
-  <div class="m3-sheet-backdrop" id="confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-desc">
-    <div class="m3-sheet-container" style="max-width:420px;">
-      <div class="m3-drag-handle"></div>
-      <h3 class="m3-sheet-title" id="confirm-title">تأكيد الإجراء</h3>
-      <p style="font-size:0.9rem;color:var(--md-sys-color-on-surface-variant);margin:10px 0 20px;" id="confirm-desc"></p>
-      <div style="display:flex;justify-content:flex-end;gap:8px;">
-        <button class="m3-btn m3-btn-text" id="confirm-cancel-btn">إلغاء</button>
-        <button class="m3-btn m3-btn-filled" id="confirm-ok-btn">تأكيد</button>
+  <!-- Mobile Bottom Navigation Bar (5 M3E Destinations) -->
+  <nav class="ex-navbar" id="mobile-bottom-nav" aria-label="شريط التنقل السفلي">
+    <button class="ex-press ex-navitem is-active" data-nav="stages" aria-label="المراحل" aria-current="page">
+      <span class="ex-navpill">
+        <span data-icon="grid_view" data-icon-class="outline-icon"></span>
+        <span data-icon="grid_view" data-filled="true" data-icon-class="filled-icon"></span>
+      </span>
+      <span>المراحل</span>
+    </button>
+
+    <button class="ex-press ex-navitem" data-nav="topics" aria-label="المواضيع">
+      <span class="ex-navpill">
+        <span data-icon="category" data-icon-class="outline-icon"></span>
+        <span data-icon="category" data-filled="true" data-icon-class="filled-icon"></span>
+      </span>
+      <span>المواضيع</span>
+    </button>
+
+    <button class="ex-press ex-navitem" data-nav="mistakes" aria-label="الأخطاء">
+      <span class="ex-navpill">
+        <span data-icon="error" data-icon-class="outline-icon"></span>
+        <span data-icon="error" data-filled="true" data-icon-class="filled-icon"></span>
+        <span class="ex-badge is-count tnum" data-badge="mistakes" hidden>0</span>
+      </span>
+      <span>الأخطاء</span>
+    </button>
+
+    <button class="ex-press ex-navitem" data-nav="bookmarks" aria-label="المفضلة">
+      <span class="ex-navpill">
+        <span data-icon="bookmark" data-icon-class="outline-icon"></span>
+        <span data-icon="bookmark" data-filled="true" data-icon-class="filled-icon"></span>
+        <span class="ex-badge is-count tnum" data-badge="bookmarks" hidden>0</span>
+      </span>
+      <span>المفضلة</span>
+    </button>
+
+    <button class="ex-press ex-navitem" data-nav="search" aria-label="البحث">
+      <span class="ex-navpill">
+        <span data-icon="search" data-icon-class="outline-icon"></span>
+        <span data-icon="search" data-filled="true" data-icon-class="filled-icon"></span>
+      </span>
+      <span>البحث</span>
+    </button>
+  </nav>
+
+  <!-- Results Bottom Sheet -->
+  <div class="ex-sheet-backdrop" id="results-modal" role="dialog" aria-modal="true" aria-labelledby="res-rating">
+    <div class="ex-sheet">
+      <div class="ex-sheet-handle" aria-hidden="true"></div>
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;">
+        <span class="ex-badge is-mono t-positive">
+          <span class="dot"></span>
+          <span>ملخص الجلسة</span>
+        </span>
+        <div class="display-small tnum" style="color:var(--primary);" id="res-score">100%</div>
+        <h3 class="headline-small" id="res-rating">أداء متميز</h3>
+        <div class="ex-stars-row" id="res-stars"></div>
+      </div>
+
+      <div class="ex-stats">
+        <div class="ex-stat t-positive">
+          <span class="v tnum" id="res-correct">0</span>
+          <span class="l">إجابات صحيحة</span>
+        </div>
+        <div class="ex-stat t-error">
+          <span class="v tnum" id="res-wrong">0</span>
+          <span class="l">إجابات خاطئة</span>
+        </div>
+        <div class="ex-stat t-primary-container">
+          <span class="v tnum" id="res-accuracy">100%</span>
+          <span class="l">نسبة الدقة</span>
+        </div>
+        <div class="ex-stat t-warning">
+          <span class="v tnum" id="res-hints">0</span>
+          <span class="l">تلميحات</span>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button class="ex-press ex-btn v-filled size-md full" id="res-next-btn">الانتقال للمرحلة التالية</button>
+        <button class="ex-press ex-btn v-tonal full" id="res-review-all-btn">استعراض جميع الإجابات</button>
+        <button class="ex-press ex-btn v-outlined full" id="res-review-mistakes-btn">مراجعة الأخطاء فقط</button>
+        <button class="ex-press ex-btn v-text full" id="res-restart-btn">إعادة الجلسة من البداية</button>
       </div>
     </div>
   </div>
 
-  <!-- M3 Snackbar -->
-  <div class="m3-snackbar" id="app-snackbar" role="status" aria-live="polite">
-    <span id="snackbar-text">تم الحفظ</span>
-    <button class="m3-snackbar-action" id="snackbar-action-btn" hidden>تراجع</button>
+  <!-- Question Grid Bottom Sheet -->
+  <div class="ex-sheet-backdrop" id="grid-modal" role="dialog" aria-modal="true" aria-labelledby="grid-sheet-title">
+    <div class="ex-sheet">
+      <div class="ex-sheet-handle" aria-hidden="true"></div>
+      <div class="ex-sheet-head">
+        <div class="ex-sheet-head-text">
+          <span class="ex-badge is-mono t-primary">
+            <span class="dot"></span>
+            <span>خريطة الأسئلة</span>
+          </span>
+          <h3 class="headline-small" id="grid-sheet-title">شبكة الأسئلة</h3>
+        </div>
+        <button class="ex-press ex-iconbtn" data-close-modal="grid-modal" aria-label="إغلاق">
+          <span data-icon="close"></span>
+        </button>
+      </div>
+      <div class="ex-bgroup t-secondary" id="grid-filter-chips" role="radiogroup" aria-label="تصفية شبكة الأسئلة"></div>
+      <div class="ex-q-grid" id="modal-grid-container"></div>
+    </div>
+  </div>
+
+  <!-- Settings Bottom Sheet (Expressive Kit GroupedList + Switch) -->
+  <div class="ex-sheet-backdrop" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-sheet-title">
+    <div class="ex-sheet">
+      <div class="ex-sheet-handle" aria-hidden="true"></div>
+      <div class="ex-sheet-head">
+        <div class="ex-sheet-head-text">
+          <span class="ex-badge is-mono t-positive">
+            <span class="dot"></span>
+            <span>التفضيلات</span>
+          </span>
+          <h3 class="headline-small" id="settings-sheet-title">إعدادات المنصة</h3>
+        </div>
+        <button class="ex-press ex-iconbtn" data-close-modal="settings-modal" aria-label="إغلاق">
+          <span data-icon="close"></span>
+        </button>
+      </div>
+
+      <section class="ex-group">
+        <div class="ex-group-title">تخصيص الاختبار</div>
+
+        <div class="ex-group-item">
+          <div class="ex-switch-row">
+            <div class="ex-switch-text">
+              <div class="t">الترتيب العشوائي للأسئلة</div>
+              <div class="s">خلط ترتيب الأسئلة عند بدء كل جلسة</div>
+            </div>
+            <label class="ex-switch">
+              <input type="checkbox" id="setting-random-q" aria-label="الترتيب العشوائي للأسئلة">
+              <span class="thumb"><span data-icon="check"></span></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="ex-group-item">
+          <div class="ex-switch-row">
+            <div class="ex-switch-text">
+              <div class="t">الترتيب العشوائي للخيارات</div>
+              <div class="s">إعادة توزيع مواضع الخيارات تلقائياً</div>
+            </div>
+            <label class="ex-switch">
+              <input type="checkbox" id="setting-random-opts" aria-label="الترتيب العشوائي للخيارات">
+              <span class="thumb"><span data-icon="check"></span></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="ex-group-item">
+          <div class="ex-switch-row">
+            <div class="ex-switch-text">
+              <div class="t">التصحيح الفوري</div>
+              <div class="s">عند الإيقاف، تُكشف النتائج بعد إنهاء الجلسة (وضع امتحان)</div>
+            </div>
+            <label class="ex-switch">
+              <input type="checkbox" id="setting-instant-feedback" aria-label="التصحيح الفوري">
+              <span class="thumb"><span data-icon="check"></span></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="ex-group-item">
+          <div class="ex-switch-row">
+            <div class="ex-switch-text">
+              <div class="t">مؤقت محاكي الامتحان</div>
+              <div class="s">عداد زمني (30 دقيقة) في وضع محاكي الامتحان</div>
+            </div>
+            <label class="ex-switch">
+              <input type="checkbox" id="setting-exam-timer" aria-label="مؤقت محاكي الامتحان">
+              <span class="thumb"><span data-icon="check"></span></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="ex-group-item">
+          <div class="ex-switch-row">
+            <div class="ex-switch-text">
+              <div class="t">التنقل بالسحب على الموبايل</div>
+              <div class="s">اسحب يميناً أو يساراً للتنقل بين الأسئلة</div>
+            </div>
+            <label class="ex-switch">
+              <input type="checkbox" id="setting-swipe-nav" aria-label="التنقل بالسحب على الموبايل">
+              <span class="thumb"><span data-icon="check"></span></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="ex-group-item">
+          <div class="ex-switch-row">
+            <div class="ex-switch-text">
+              <div class="t">المؤثرات الصوتية</div>
+              <div class="s">أصوات لطيفة عند الإجابة الصحيحة أو الخاطئة</div>
+            </div>
+            <label class="ex-switch">
+              <input type="checkbox" id="setting-sound" aria-label="المؤثرات الصوتية">
+              <span class="thumb"><span data-icon="check"></span></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <button class="ex-press ex-btn v-tonal t-error size-md full" id="reset-data-btn">
+        <span data-icon="delete"></span>
+        <span>تصفير جميع البيانات والبدء من جديد</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Confirmation Bottom Sheet -->
+  <div class="ex-sheet-backdrop" id="confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-desc">
+    <div class="ex-sheet" style="max-width:420px;">
+      <div class="ex-sheet-handle" aria-hidden="true"></div>
+      <div class="ex-sheet-head-text">
+        <span class="ex-badge is-mono t-warning">
+          <span class="dot"></span>
+          <span>تنبيه</span>
+        </span>
+        <h3 class="headline-small" id="confirm-title">تأكيد الإجراء</h3>
+        <p class="body-medium" style="color:var(--on-surface-variant);margin-top:4px;" id="confirm-desc"></p>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
+        <button class="ex-press ex-btn v-text" id="confirm-cancel-btn">إلغاء</button>
+        <button class="ex-press ex-btn v-filled t-ink" id="confirm-ok-btn">تأكيد</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- M3 Expressive Snackbar -->
+  <div class="ex-snack" id="app-snackbar" role="status" aria-live="polite">
+    <span class="msg" id="snackbar-text">تم الحفظ</span>
+    <button class="ex-press" id="snackbar-action-btn" hidden>تراجع</button>
   </div>
 
   <script type="module" src="./src/app.js"></script>

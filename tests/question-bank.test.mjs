@@ -34,13 +34,13 @@ describe('QuestionBank', () => {
     assert.ok(compTopics.every((t) => t.count > 0 && typeof t.name === 'string'));
   });
 
-  it('searches across question, answer, hint, explanation, and category with filters', () => {
-    const hintMatch = bank.search({ query: 'ثعالبي', subject: 'all' });
+  it('searches across question, answer, hint, and category with filters', () => {
+    const hintMatch = bank.search({ query: 'معاجم اللغة', subject: 'all' });
     assert.ok(hintMatch.total >= 1);
     assert.ok(hintMatch.items.some((q) => q.uid === 'arabic:1'));
 
-    const diacriticMatch = bank.search({ query: 'النهيم', subject: 'arabic' });
-    assert.ok(diacriticMatch.items.some((q) => q.uid === 'arabic:1'));
+    const diacriticMatch = bank.search({ query: 'الصلاة', subject: 'arabic' });
+    assert.ok(diacriticMatch.items.some((q) => q.uid === 'arabic:3'));
 
     const filtered = bank.search({ query: 'grammar', subject: 'arabic' });
     assert.equal(filtered.total, 0);

@@ -103,7 +103,6 @@ export function createQuestionBank(rawSubjects) {
         normalizeSearchText(q.answer).includes(clean) ||
         normalizeSearchText(q.category).includes(clean) ||
         normalizeSearchText(q.hint).includes(clean) ||
-        normalizeSearchText(q.explanation).includes(clean) ||
         (Array.isArray(q.options) && q.options.some((opt) => normalizeSearchText(opt).includes(clean)))
       );
     });
